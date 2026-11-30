@@ -1,0 +1,4394 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="emerald" data-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سهم من | مدیریت هزینه‌های مشترک و دنگ</title>
+  <script>
+    /* جلوگیری از چشمک زدن تم و حالت تاریک پیش از بارگذاری صفحه */
+    (function() {
+      try {
+        var savedTheme = localStorage.getItem('myshare_v1_theme') || 'emerald';
+        var savedMode = localStorage.getItem('myshare_v1_mode') || 'system';
+        var resolvedMode = savedMode;
+        if (savedMode === 'system') {
+          resolvedMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.documentElement.setAttribute('data-mode', resolvedMode);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    /* متغیرهای طراحی و سیستم تم‌های رنگی (زمردی، سرمه‌ای، بنفش) */
+    :root {
+      --font-main: Vazirmatn, Tahoma, Arial, sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --transition: 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+      /* تم پیش‌فرض: زمردی - حالت روشن */
+      --primary: #176B5B;
+      --primary-hover: #125649;
+      --primary-contrast: #FFFFFF;
+      --secondary: #DDF1E8;
+      --secondary-text: #114E42;
+      --accent: #E5A94D;
+      --accent-text: #3B2808;
+      --warning: #D97757;
+      --danger: #C93B3B;
+      --success: #23845B;
+      --bg-app: #F7F5EF;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFECE3;
+      --text-main: #202D3A;
+      --text-muted: #5A6877;
+      --border-color: #E2DDD0;
+      --focus-ring: rgba(23, 107, 91, 0.35);
+    }
+
+    /* تم زمردی - حالت تاریک */
+    html[data-theme="emerald"][data-mode="dark"] {
+      --primary: #279B84;
+      --primary-hover: #32B399;
+      --primary-contrast: #091C18;
+      --secondary: #1D3B35;
+      --secondary-text: #A8E2D4;
+      --accent: #E5A94D;
+      --accent-text: #1F1503;
+      --warning: #E38B6D;
+      --danger: #E55C5C;
+      --success: #34B37E;
+      --bg-app: #172321;
+      --bg-surface: #1F2E2B;
+      --bg-subtle: #283A36;
+      --text-main: #EFF5F3;
+      --text-muted: #9EB3AE;
+      --border-color: #2F4440;
+      --focus-ring: rgba(39, 155, 132, 0.45);
+    }
+
+    /* تم سرمه‌ای - حالت روشن */
+    html[data-theme="navy"][data-mode="light"] {
+      --primary: #173B57;
+      --primary-hover: #112D42;
+      --primary-contrast: #FFFFFF;
+      --secondary: #DCEAF2;
+      --secondary-text: #14364F;
+      --accent: #F0B86E;
+      --accent-text: #3B2505;
+      --bg-app: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EDF2F7;
+      --text-main: #1E293B;
+      --text-muted: #54657A;
+      --border-color: #D8E2EC;
+      --focus-ring: rgba(23, 59, 87, 0.35);
+    }
+
+    /* تم سرمه‌ای - حالت تاریک */
+    html[data-theme="navy"][data-mode="dark"] {
+      --primary: #367FA3;
+      --primary-hover: #4695BD;
+      --primary-contrast: #091722;
+      --secondary: #1D3547;
+      --secondary-text: #B9DDF0;
+      --accent: #F0B86E;
+      --accent-text: #241602;
+      --bg-app: #111C26;
+      --bg-surface: #182735;
+      --bg-subtle: #223547;
+      --text-main: #F1F5F9;
+      --text-muted: #9BB0C4;
+      --border-color: #2A4054;
+      --focus-ring: rgba(54, 127, 163, 0.45);
+    }
+
+    /* تم بنفش - حالت روشن */
+    html[data-theme="purple"][data-mode="light"] {
+      --primary: #49366D;
+      --primary-hover: #392956;
+      --primary-contrast: #FFFFFF;
+      --secondary: #E9E1F5;
+      --secondary-text: #3A2959;
+      --accent: #E9B96E;
+      --accent-text: #3A2504;
+      --bg-app: #FAF9FC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1EDF7;
+      --text-main: #251F33;
+      --text-muted: #625A75;
+      --border-color: #E2DAF0;
+      --focus-ring: rgba(73, 54, 109, 0.35);
+    }
+
+    /* تم بنفش - حالت تاریک */
+    html[data-theme="purple"][data-mode="dark"] {
+      --primary: #8C75B8;
+      --primary-hover: #9E89C7;
+      --primary-contrast: #140E21;
+      --secondary: #2D2245;
+      --secondary-text: #D7C8F2;
+      --accent: #E9B96E;
+      --accent-text: #241602;
+      --bg-app: #161221;
+      --bg-surface: #201A30;
+      --bg-subtle: #2B2340;
+      --text-main: #F5F3FA;
+      --text-muted: #ABA2BF;
+      --border-color: #362C4F;
+      --focus-ring: rgba(140, 117, 184, 0.45);
+    }
+
+    /* تنظیمات کاهش حرکت برای دسترسی‌پذیری */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-main);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.65;
+      font-size: 15px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* وضعیت فوکوس واضح برای پیمایش با صفحه‌کلید */
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* اجزای عمومی فرم و دکمه‌ها */
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-sm);
+      transition: background-color var(--transition), transform var(--transition), border-color var(--transition);
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-contrast);
+      padding: 10px 18px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--secondary-text);
+      padding: 10px 16px;
+      font-weight: 700;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      filter: brightness(0.96);
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      padding: 9px 15px;
+      font-weight: 600;
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--primary);
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-danger {
+      background-color: var(--danger);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      font-weight: 700;
+    }
+
+    .btn-success {
+      background-color: var(--success);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      font-weight: 700;
+    }
+
+    .btn-icon {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    /* فیلدهای ورودی */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .required-star {
+      color: var(--danger);
+      margin-right: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+    .form-control.is-invalid {
+      border-color: var(--danger);
+    }
+
+    .field-error {
+      color: var(--danger);
+      font-size: 12.5px;
+      font-weight: 600;
+      min-height: 18px;
+    }
+
+    .field-hint {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    /* چیدمان اصلی برنامه: موبایل فرست */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* سایدبار دسکتاپ */
+    .sidebar {
+      display: none;
+      width: 265px;
+      flex-shrink: 0;
+      background-color: var(--bg-surface);
+      border-left: 1px solid var(--border-color);
+      padding: 20px 16px;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 8px 20px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 16px;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-item-btn {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 11px 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-radius: var(--radius-md);
+    }
+
+    .nav-item-btn:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .nav-item-btn.active {
+      background-color: var(--secondary);
+      color: var(--secondary-text);
+      font-weight: 800;
+    }
+
+    /* بخش محتوای اصلی */
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 84px; /* فضا برای ناوبری پایین موبایل */
+    }
+
+    /* هدر بالا */
+    .top-header {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mobile-logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .page-heading {
+      font-size: 17px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background-color: var(--secondary);
+      color: var(--secondary-text);
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--success);
+    }
+
+    .sync-badge.offline {
+      background-color: rgba(217, 119, 87, 0.2);
+      color: var(--warning);
+    }
+
+    .sync-badge.offline .sync-dot {
+      background-color: var(--warning);
+    }
+
+    /* کانتینر صفحات */
+    .page-container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* بنر وضعیت معماری آنلاین و راهنما */
+    .info-banner {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-right: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    /* کارت‌ها و گریدها */
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .kpi-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    /* تگ‌ها و وضعیت‌ها */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-success {
+      background-color: rgba(35, 132, 91, 0.16);
+      color: var(--success);
+    }
+
+    .badge-warning {
+      background-color: rgba(229, 169, 77, 0.22);
+      color: #9A630B;
+    }
+
+    html[data-mode="dark"] .badge-warning {
+      color: #F2C374;
+    }
+
+    .badge-danger {
+      background-color: rgba(217, 119, 87, 0.18);
+      color: var(--danger);
+    }
+
+    .badge-neutral {
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    /* لیست‌ها و آیتم‌ها */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .list-row {
+      background-color: var(--bg-app);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .list-row-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .list-row-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .list-row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+      border-top: 1px dashed var(--border-color);
+      padding-top: 10px;
+    }
+
+    /* نوار فیلتر و جست‌وجو */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+    }
+
+    /* تب‌ها */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      font-weight: 700;
+      font-size: 13.5px;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: var(--primary-contrast);
+      border-color: var(--primary);
+    }
+
+    /* نمودارهای تحلیلی */
+    .chart-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chart-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .chart-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .chart-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .chart-fill {
+      height: 100%;
+      background-color: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* وضعیت خالی (Empty State) */
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+    }
+
+    .empty-state-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: var(--secondary);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ناوبری پایین موبایل (Bottom Navigation) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px;
+      z-index: 40;
+      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .bottom-nav-btn {
+      flex-direction: column;
+      gap: 3px;
+      padding: 4px 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      min-height: 52px;
+    }
+
+    .bottom-nav-btn.active {
+      color: var(--primary);
+      background-color: var(--secondary);
+    }
+
+    /* مودال و دیالوگ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 22, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      background-color: var(--bg-app);
+    }
+
+    /* صفحه ورود و راه‌اندازی اولیه */
+    .auth-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background-color: var(--bg-app);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .theme-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .theme-chip {
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      background-color: var(--bg-surface);
+    }
+
+    .theme-chip.active {
+      border-color: var(--primary);
+      background-color: var(--secondary);
+      color: var(--secondary-text);
+    }
+
+    .color-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.15);
+    }
+
+    /* پیام اعلان (Toast) */
+    .toast-container {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      max-width: 420px;
+      margin: 0 auto;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-right: 5px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .toast.success { border-right-color: var(--success); }
+    .toast.error { border-right-color: var(--danger); }
+    .toast.warning { border-right-color: var(--warning); }
+
+    /* واکنش‌گرایی برای تبلت، لپ‌تاپ و دسکتاپ */
+    @media (min-width: 600px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .filter-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .list-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .list-row-actions {
+        border-top: none;
+        padding-top: 0;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .sidebar {
+        display: flex;
+      }
+      .bottom-nav, .mobile-logo {
+        display: none;
+      }
+      .main-area {
+        padding-bottom: 24px;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .filter-bar {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .page-container {
+        padding: 24px;
+      }
+    }
+
+    /* استایل اختصاصی چاپ و تولید PDF از طریق مرورگر */
+    @media print {
+      .sidebar, .bottom-nav, .top-header, .no-print, .toast-container, .modal-backdrop, .info-banner {
+        display: none !important;
+      }
+      body, .app-shell, .main-area, .page-container {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #CCCCCC !important;
+        break-inside: avoid;
+      }
+      .print-header {
+        display: block !important;
+        margin-bottom: 16px;
+        border-bottom: 2px solid #176B5B;
+        padding-bottom: 8px;
+      }
+    }
+
+    .print-header {
+      display: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+  
+<link rel="manifest" href="./manifest.json">
+
+<meta name="theme-color" content="#176B5B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="سهم من">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+</head>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker
+        .register("./service-worker.js", {
+          scope: "./"
+        })
+        .then((registration) => {
+          console.log(
+            "Service Worker registered:",
+            registration.scope
+          );
+        })
+        .catch((error) => {
+          console.error(
+            "Service Worker registration failed:",
+            error
+          );
+        });
+    });
+  }
+</script>
+
+<body>
+  <!-- کانتینر اعلان‌های زنده برای دسترسی‌پذیری -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- صفحه ورود / ثبت‌نام و راه‌اندازی اولیه -->
+  <section id="authSection" class="auth-screen hidden" aria-label="ورود و ثبت‌نام در سهم من">
+    <div class="auth-card">
+      <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px; margin-bottom:20px;">
+        <!-- آیکون اختصاصی کیف پول مینیمال سهم من -->
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="16" fill="#176B5B"/>
+          <rect x="14" y="20" width="36" height="26" rx="6" fill="#DDF1E8"/>
+          <path d="M14 26C14 22.6863 16.6863 20 20 20H44C47.3137 20 50 22.6863 50 26V28H14V26Z" fill="#E5A94D"/>
+          <rect x="36" y="31" width="14" height="8" rx="4" fill="#176B5B"/>
+          <circle cx="40" cy="35" r="2" fill="#E5A94D"/>
+        </svg>
+        <h1 style="font-size:22px; font-weight:800; color:var(--primary);">خوش آمدید به «سهم من»</h1>
+        <p style="font-size:13.5px; color:var(--text-muted);">مدیریت شفاف هزینه‌های مشترک، تقسیم دنگ و تسویه‌حساب بین دوستان و خانواده</p>
+      </div>
+
+      <div class="tabs-bar" style="justify-content:center; margin-bottom:16px;">
+        <button type="button" class="tab-btn active" id="tabRegisterBtn" data-auth-mode="register">ثبت‌نام و شروع</button>
+        <button type="button" class="tab-btn" id="tabLoginBtn" data-auth-mode="login">ورود به حساب موجود</button>
+      </div>
+
+      <form id="authForm" novalidate>
+        <div class="form-group" id="authNameGroup">
+          <label class="form-label" for="authDisplayName">
+            <span>نام نمایشی شما <span class="required-star">*</span></span>
+          </label>
+          <input type="text" id="authDisplayName" class="form-control" placeholder="مثلاً: سارا محمدی" maxlength="30" autocomplete="name">
+          <div class="field-error" id="errAuthName"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="authIdentifier">
+            <span>شماره موبایل یا ایمیل (شناسه حساب) <span class="required-star">*</span></span>
+          </label>
+          <input type="text" id="authIdentifier" class="form-control" dir="ltr" style="text-align:right;" placeholder="09123456789 یا user@example.com" autocomplete="username">
+          <div class="field-error" id="errAuthIdentifier"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="authPassword">
+            <span>گذرواژه حساب <span class="required-star">*</span></span>
+          </label>
+          <input type="password" id="authPassword" class="form-control" placeholder="حداقل ۶ نویسه" autocomplete="current-password">
+          <div class="field-error" id="errAuthPassword"></div>
+        </div>
+
+        <div id="registerExtraFields">
+          <div class="form-group">
+            <label class="form-label" for="authCardNumber">
+              <span>شماره کارت بانکی (اختیاری)</span>
+            </label>
+            <input type="text" id="authCardNumber" class="form-control" inputmode="numeric" maxlength="19" placeholder="۱۶ رقم بدون خط تیره (برای نمایش به بدهکاران)">
+            <div class="field-error" id="errAuthCard"></div>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">انتخاب تم ظاهری دلخواه</span>
+            <div class="theme-selector-grid" role="radiogroup" aria-label="تم ظاهری">
+              <button type="button" class="theme-chip active" data-pick-theme="emerald">
+                <span class="color-dot" style="background:#176B5B;"></span>
+                <span>زمردی</span>
+              </button>
+              <button type="button" class="theme-chip" data-pick-theme="navy">
+                <span class="color-dot" style="background:#173B57;"></span>
+                <span>سرمه‌ای</span>
+              </button>
+              <button type="button" class="theme-chip" data-pick-theme="purple">
+                <span class="color-dot" style="background:#49366D;"></span>
+                <span>بنفش</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%; margin-top:8px;" id="authSubmitBtn">
+          ایجاد حساب و ورود به برنامه
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- پوسته اصلی برنامه پس از احراز هویت -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- سایدبار راست‌چین دسکتاپ -->
+    <aside class="sidebar" aria-label="منوی اصلی دسکتاپ">
+      <div>
+        <div class="brand-box">
+          <svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="56" height="56" rx="16" fill="#176B5B"/>
+            <rect x="14" y="20" width="36" height="26" rx="6" fill="#DDF1E8"/>
+            <path d="M14 26C14 22.6863 16.6863 20 20 20H44C47.3137 20 50 22.6863 50 26V28H14V26Z" fill="#E5A94D"/>
+            <rect x="36" y="31" width="14" height="8" rx="4" fill="#176B5B"/>
+            <circle cx="40" cy="35" r="2" fill="#E5A94D"/>
+          </svg>
+          <div>
+            <div class="brand-title">سهم من</div>
+            <div class="brand-sub">حساب‌وکتاب شفاف گروهی</div>
+          </div>
+        </div>
+
+        <nav aria-label="صفحات برنامه">
+          <ul class="nav-list" id="desktopNavList">
+            <li><button type="button" class="nav-item-btn active" data-nav="dashboard">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+              <span>داشبورد</span>
+            </button></li>
+            <li><button type="button" class="nav-item-btn" data-nav="groups">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>گروه‌ها</span>
+            </button></li>
+            <li><button type="button" class="nav-item-btn" data-nav="expenses">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>هزینه‌ها</span>
+            </button></li>
+            <li><button type="button" class="nav-item-btn" data-nav="debts">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              <span>بدهی‌ها و پرداخت‌ها</span>
+            </button></li>
+            <li><button type="button" class="nav-item-btn" data-nav="settings">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>تنظیمات و حساب کاربری</span>
+            </button></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div style="background:var(--bg-subtle); padding:12px; border-radius:var(--radius-md); display:flex; flex-direction:column; gap:8px;">
+        <div style="font-weight:800; font-size:13.5px;" id="sidebarUserName">کاربر</div>
+        <div style="font-size:12px; color:var(--text-muted);" id="sidebarUserSub">شناسه حساب</div>
+        <button type="button" class="btn-outline btn-sm" id="sidebarQuickExpenseBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>ثبت سریع هزینه</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ناحیه اصلی محتوا -->
+    <div class="main-area">
+      <header class="top-header">
+        <div class="header-title-wrap">
+          <div class="mobile-logo">
+            <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect x="4" y="4" width="56" height="56" rx="16" fill="#176B5B"/>
+              <rect x="14" y="20" width="36" height="26" rx="6" fill="#DDF1E8"/>
+              <path d="M14 26C14 22.6863 16.6863 20 20 20H44C47.3137 20 50 22.6863 50 26V28H14V26Z" fill="#E5A94D"/>
+              <rect x="36" y="31" width="14" height="8" rx="4" fill="#176B5B"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="page-heading" id="headerPageTitle">داشبورد</h1>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div id="networkStatusBadge" class="sync-badge" title="وضعیت اتصال به سرویس‌دهنده">
+            <span class="sync-dot"></span>
+            <span id="networkStatusText">آنلاین</span>
+          </div>
+
+          <button type="button" class="btn-outline btn-icon" id="quickThemeToggleBtn" aria-label="تغییر سریع حالت روشن و تاریک" title="تغییر حالت روشن/تاریک">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <button type="button" class="btn-primary btn-sm no-print" id="headerAddExpenseBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>هزینه جدید</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="page-container" id="mainContent">
+        <!-- سرصفحه مخصوص چاپ -->
+        <div class="print-header">
+          <h2>گزارش مالی برنامه «سهم من»</h2>
+          <p id="printMetaText"></p>
+        </div>
+
+        <!-- اطلاع‌رسانی شفاف وضعیت پیش‌نمایش و دیتابیس -->
+        <div class="info-banner no-print" role="status">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span><strong>نسخه پیش‌نمایش تعاملی:</strong> داده‌ها بدون اطلاعات جعلی اولیه در پایگاه‌داده ساختاریافته مرورگر ذخیره می‌شوند و در مرحله دوم به Backend آنلاین متصل خواهند شد.</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-outline btn-sm" id="toggleDemoBannerBtn">ورود داده آزمایشی (جداگانه)</button>
+            <button type="button" class="btn-outline btn-sm hidden" id="clearDemoBtn" style="color:var(--danger);">حذف داده آزمایشی</button>
+          </div>
+        </div>
+
+        <!-- صفحه ۱: داشبورد -->
+        <section id="page-dashboard" class="app-page" aria-labelledby="headerPageTitle">
+          <!-- Shortcutهای سریع -->
+          <div style="display:flex; flex-wrap:wrap; gap:10px;" class="no-print">
+            <button type="button" class="btn-primary" id="dashShortcutExpense">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>افزودن هزینه جدید</span>
+            </button>
+            <button type="button" class="btn-secondary" id="dashShortcutGroup">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+              <span>ایجاد گروه جدید</span>
+            </button>
+            <button type="button" class="btn-outline" id="dashShortcutDebts">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              <span>مشاهده بدهی‌ها و طلب‌ها</span>
+            </button>
+          </div>
+
+          <!-- کارت‌های شاخص کلیدی (KPI) -->
+          <div class="kpi-grid" id="dashboardKpis"></div>
+
+          <!-- نمودارها -->
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">هزینه‌ها بر اساس دسته‌بندی</h2>
+              </div>
+              <div id="categoryChartContainer"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">روند هزینه‌ها در بازه‌های زمانی</h2>
+                <select id="dashTimePeriodSelect" class="form-control" style="width:auto; min-height:36px; padding:4px 10px; font-size:13px;" aria-label="بازه زمانی نمودار">
+                  <option value="daily">روزانه (۷ روز اخیر)</option>
+                  <option value="weekly">هفتگی (۴ هفته اخیر)</option>
+                  <option value="monthly" selected>ماهانه (۶ ماه اخیر)</option>
+                </select>
+              </div>
+              <div id="timelineChartContainer"></div>
+            </div>
+          </div>
+
+          <!-- آخرین هزینه‌ها و پرداخت‌ها -->
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">آخرین هزینه‌های ثبت‌شده</h2>
+                <button type="button" class="btn-outline btn-sm" data-nav="expenses">همه هزینه‌ها</button>
+              </div>
+              <div id="dashRecentExpenses"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">خلاصه وضعیت تسویه و آخرین پرداخت‌ها</h2>
+                <button type="button" class="btn-outline btn-sm" data-nav="debts">مدیریت تسویه</button>
+              </div>
+              <div id="dashRecentPayments"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- صفحه ۲: گروه‌ها -->
+        <section id="page-groups" class="app-page hidden" aria-label="مدیریت گروه‌ها">
+          <div class="card-header">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="tab-btn active" id="tabActiveGroups" data-group-filter="active">گروه‌های فعال</button>
+              <button type="button" class="tab-btn" id="tabArchivedGroups" data-group-filter="archived">بایگانی‌شده</button>
+            </div>
+            <button type="button" class="btn-primary" id="openCreateGroupModalBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>ایجاد گروه جدید</span>
+            </button>
+          </div>
+
+          <!-- لیست گروه‌ها -->
+          <div id="groupsListView" class="grid-3"></div>
+
+          <!-- نمای جزئیات یک گروه -->
+          <div id="groupDetailView" class="hidden" style="display:flex; flex-direction:column; gap:16px;"></div>
+        </section>
+
+        <!-- صفحه ۳: هزینه‌ها -->
+        <section id="page-expenses" class="app-page hidden" aria-label="مدیریت هزینه‌ها">
+          <div class="card-header">
+            <h2 class="card-title">فهرست هزینه‌های مشترک</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-outline btn-sm no-print" id="printExpensesBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                <span>چاپ / PDF</span>
+              </button>
+              <button type="button" class="btn-primary" id="openCreateExpenseModalBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>ثبت هزینه جدید</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- جست‌وجو، فیلتر و مرتب‌سازی -->
+          <div class="filter-bar no-print">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="expSearchInput">جست‌وجو (عنوان، عضو، دسته، مبلغ)</label>
+              <input type="search" id="expSearchInput" class="form-control" placeholder="جست‌وجو در هزینه‌ها...">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="expGroupFilter">فیلتر گروه</label>
+              <select id="expGroupFilter" class="form-control"></select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="expCategoryFilter">فیلتر دسته‌بندی</label>
+              <select id="expCategoryFilter" class="form-control"></select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="expSortSelect">مرتب‌سازی</label>
+              <select id="expSortSelect" class="form-control">
+                <option value="newest">جدیدترین هزینه‌ها</option>
+                <option value="oldest">قدیمی‌ترین هزینه‌ها</option>
+                <option value="highest">بیشترین مبلغ</option>
+                <option value="lowest">کمترین مبلغ</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="expPayerFilter">پرداخت‌کننده</label>
+              <select id="expPayerFilter" class="form-control"></select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="expMinAmount">حداقل مبلغ (تومان)</label>
+              <input type="text" id="expMinAmount" class="form-control" inputmode="numeric" placeholder="۰">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="expMaxAmount">حداکثر مبلغ (تومان)</label>
+              <input type="text" id="expMaxAmount" class="form-control" inputmode="numeric" placeholder="بدون سقف">
+            </div>
+            <div class="form-group" style="margin-bottom:0; justify-content:flex-end;">
+              <button type="button" class="btn-outline" id="resetExpenseFiltersBtn">پاک کردن فیلترها</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div id="expensesListContainer"></div>
+          </div>
+        </section>
+
+        <!-- صفحه ۴: بدهی‌ها و پرداخت‌ها -->
+        <section id="page-debts" class="app-page hidden" aria-label="بدهی‌ها و پرداخت‌ها">
+          <div class="card-header">
+            <h2 class="card-title">وضعیت بدهی‌ها، طلب‌ها و تسویه‌حساب</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-outline btn-sm no-print" id="printDebtsBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                <span>چاپ گزارش تسویه</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-bar no-print">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="debtGroupFilter">انتخاب گروه</label>
+              <select id="debtGroupFilter" class="form-control"></select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="debtStatusFilter">وضعیت تسویه</label>
+              <select id="debtStatusFilter" class="form-control">
+                <option value="all">همه وضعیت‌ها</option>
+                <option value="unpaid">پرداخت‌نشده</option>
+                <option value="partial">پرداخت بخشی از بدهی</option>
+                <option value="pending_approval">در انتظار تأیید دریافت</option>
+                <option value="settled">تسویه‌شده</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="debtSortSelect">مرتب‌سازی</label>
+              <select id="debtSortSelect" class="form-control">
+                <option value="highest_debt">بیشترین مبلغ باقی‌مانده</option>
+                <option value="lowest_debt">کمترین مبلغ باقی‌مانده</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="debtSearchInput">جست‌وجوی نام فرد</label>
+              <input type="search" id="debtSearchInput" class="form-control" placeholder="نام بدهکار یا طلبکار...">
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title" style="color:var(--danger);">بدهی‌های شما (باید بپردازید)</h3>
+              </div>
+              <div id="myDebtsListContainer"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title" style="color:var(--success);">طلب‌های شما (باید دریافت کنید)</h3>
+              </div>
+              <div id="myCreditsListContainer"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">سایر بدهی‌های اعضای گروه‌ها</h3>
+            </div>
+            <div id="otherGroupDebtsContainer"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">تاریخچه کامل پرداخت‌ها و تسویه‌ها</h3>
+            </div>
+            <div id="paymentsHistoryContainer"></div>
+          </div>
+        </section>
+
+        <!-- صفحه ۵: تنظیمات و حساب کاربری -->
+        <section id="page-settings" class="app-page hidden" aria-label="تنظیمات و حساب کاربری">
+          <div class="grid-2">
+            <!-- پروفایل کاربر -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">مشخصات حساب کاربری</h2>
+              </div>
+              <form id="profileForm" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="setDisplayName">نام نمایشی <span class="required-star">*</span></label>
+                  <input type="text" id="setDisplayName" class="form-control" maxlength="30">
+                  <div class="field-error" id="errSetDisplayName"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="setIdentifier">شناسه حساب (غیرقابل تغییر)</label>
+                  <input type="text" id="setIdentifier" class="form-control" disabled dir="ltr" style="text-align:right; opacity:0.75;">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="setCardNumber">شماره کارت بانکی (۱۶ رقم - اختیاری)</label>
+                  <input type="text" id="setCardNumber" class="form-control" inputmode="numeric" maxlength="19" placeholder="مثلاً: 6037991122334455">
+                  <div class="field-error" id="errSetCardNumber"></div>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between;">
+                  <button type="submit" class="btn-primary">ذخیره تغییرات پروفایل</button>
+                  <button type="button" class="btn-outline" id="logoutBtn" style="color:var(--danger); border-color:var(--danger);">خروج از حساب</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- ظاهر و نمایش -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">ظاهر، تم و تنظیمات نمایش</h2>
+              </div>
+
+              <div class="form-group">
+                <span class="form-label">پالت رنگی برنامه</span>
+                <div class="theme-selector-grid" id="settingsThemeGrid">
+                  <button type="button" class="theme-chip" data-set-theme="emerald">
+                    <span class="color-dot" style="background:#176B5B;"></span>
+                    <span>زمردی</span>
+                  </button>
+                  <button type="button" class="theme-chip" data-set-theme="navy">
+                    <span class="color-dot" style="background:#173B57;"></span>
+                    <span>سرمه‌ای</span>
+                  </button>
+                  <button type="button" class="theme-chip" data-set-theme="purple">
+                    <span class="color-dot" style="background:#49366D;"></span>
+                    <span>بنفش</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="setColorMode">حالت روشنایی صفحه</label>
+                <select id="setColorMode" class="form-control">
+                  <option value="light">حالت روشن (Light)</option>
+                  <option value="dark">حالت تاریک (Dark)</option>
+                  <option value="system">هماهنگ با سیستم‌عامل</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="setNumberFormat">نمایش اعداد در برنامه</label>
+                <select id="setNumberFormat" class="form-control">
+                  <option value="fa">اعداد فارسی (۱۲۳٬۴۵۶ تومان)</option>
+                  <option value="en">اعداد انگلیسی (123,456 تومان)</option>
+                </select>
+              </div>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">واحد پول و تقویم</label>
+                <div class="field-hint">واحد پول ثابت: <strong>تومان</strong> (محاسبه دقیق عدد صحیح) | تقویم: <strong>شمسی (هجری خورشیدی)</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- مدیریت دسته‌بندی‌های شخصی و گزارش‌گیری -->
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">دسته‌بندی‌های هزینه</h2>
+              </div>
+              <form id="addCategoryForm" style="display:flex; gap:8px; margin-bottom:12px;" novalidate>
+                <input type="text" id="newCategoryName" class="form-control" placeholder="نام دسته‌بندی جدید..." maxlength="25" aria-label="نام دسته‌بندی جدید">
+                <button type="submit" class="btn-primary">افزودن</button>
+              </form>
+              <div id="categoriesListContainer" class="item-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">گزارش‌ها، خروجی و پشتیبان‌گیری</h2>
+              </div>
+              <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
+                دریافت خروجی استاندارد اکسل (CSV با پشتیبانی کامل حروف فارسی)، فایل پشتیبان JSON و گزارش چاپی.
+              </p>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <button type="button" class="btn-outline" id="exportCsvBtn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>خروجی Excel / CSV (هزینه‌ها و تسویه‌ها)</span>
+                </button>
+                <button type="button" class="btn-outline" id="exportJsonBtn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  <span>دریافت فایل پشتیبان کامل (JSON)</span>
+                </button>
+                <label class="btn-outline" style="cursor:pointer; text-align:center;" tabindex="0">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span>بازیابی اطلاعات از فایل JSON</span>
+                  <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden">
+                </label>
+                <button type="button" class="btn-outline" id="printFullReportBtn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  <span>چاپ گزارش جامع یا ذخیره PDF</span>
+                </button>
+                <hr style="border:none; border-top:1px solid var(--border-color); margin:6px 0;">
+                <button type="button" class="btn-danger" id="resetAllDataBtn">بازنشانی کامل اطلاعات حساب</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ناوبری پایین موبایل (Bottom Navigation) -->
+    <nav class="bottom-nav no-print" aria-label="ناوبری پایین موبایل">
+      <button type="button" class="bottom-nav-btn active" data-nav="dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+        <span>داشبورد</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-nav="groups">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>گروه‌ها</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-nav="expenses">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>هزینه‌ها</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-nav="debts">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        <span>تسویه</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-nav="settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>تنظیمات</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- مودال عمومی برنامه (برای ایجاد/ویرایش گروه، هزینه، پرداخت و تأییدیه‌ها) -->
+  <div id="appModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">عنوان</h2>
+        <button type="button" class="btn-outline btn-icon" id="closeModalBtn" aria-label="بستن پنجره">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      /* ==========================================================================
+         ۱. ابزارهای تبدیل اعداد فارسی/عربی/انگلیسی، تاریخ شمسی و امنیت متن
+         ========================================================================== */
+      const FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+      // تبدیل تمام ارقام فارسی و عربی به انگلیسی برای پردازش ریاضی
+      function toEnglishDigits(str) {
+        if (str === null || str === undefined) return '';
+        let s = String(str);
+        for (let i = 0; i < 10; i++) {
+          s = s.replace(new RegExp(FA_DIGITS[i], 'g'), String(i));
+          s = s.replace(new RegExp(AR_DIGITS[i], 'g'), String(i));
+        }
+        return s;
+      }
+
+      // تبدیل ارقام انگلیسی به فارسی یا حفظ انگلیسی بر اساس تنظیم کاربر
+      function formatDigits(val, forceLang) {
+        const lang = forceLang || (state.settings && state.settings.numberFormat) || 'fa';
+        const s = String(val);
+        if (lang === 'en') return s;
+        return s.replace(/\d/g, d => FA_DIGITS[Number(d)]);
+      }
+
+      // فرمت‌دهی مبلغ به تومان با جداکننده هزارگان
+      function formatToman(amount) {
+        const num = Math.round(Number(amount) || 0);
+        const formatted = num.toLocaleString('en-US');
+        return formatDigits(formatted) + ' تومان';
+      }
+
+      // استخراج عدد صحیح امن از ورودی کاربر
+      function parseIntegerAmount(input) {
+        const cleaned = toEnglishDigits(input).replace(/[^\d]/g, '');
+        if (!cleaned) return 0;
+        const n = parseInt(cleaned, 10);
+        return Number.isSafeInteger(n) ? n : 0;
+      }
+
+      // نرمال‌سازی متن فارسی برای جست‌وجوی دقیق (ی، ک و فاصله‌های اضافی)
+      function normalizePersian(text) {
+        return toEnglishDigits(String(text || ''))
+          .replace(/ي/g, 'ی')
+          .replace(/ك/g, 'ک')
+          .replace(/\u200c/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .toLowerCase();
+      }
+
+      // تبدیل تاریخ میلادی به شمسی (الگوریتم دقیق جلالی)
+      function gregorianToJalali(gy, gm, gd) {
+        const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+        const gy2 = (gm > 2) ? (gy + 1) : gy;
+        let days = 355666 + (365 * gy) + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400) + gd + g_d_m[gm - 1];
+        let jy = -1595 + (33 * Math.floor(days / 12053));
+        days %= 12053;
+        jy += 4 * Math.floor(days / 1461);
+        days %= 1461;
+        if (days > 365) {
+          jy += Math.floor((days - 1) / 365);
+          days = (days - 1) % 365;
+        }
+        const jm = (days < 186) ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
+        const jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30));
+        return [jy, jm, jd];
+      }
+
+      // دریافت تاریخ شمسی امروز به فرمت YYYY/MM/DD
+      function getTodayJalali() {
+        const now = new Date();
+        const [jy, jm, jd] = gregorianToJalali(now.getFullYear(), now.getMonth() + 1, now.getDate());
+        const pad = n => String(n).padStart(2, '0');
+        return `${jy}/${pad(jm)}/${pad(jd)}`;
+      }
+
+      // اعتبارسنجی تاریخ شمسی (مثلاً 1405/09/09)
+      function isValidJalaliDate(str) {
+        const en = toEnglishDigits(str).trim();
+        const match = /^(\d{4})\/(\d{1,2})\/(\d{1,2})$/.exec(en);
+        if (!match) return false;
+        const y = parseInt(match[1], 10);
+        const m = parseInt(match[2], 10);
+        const d = parseInt(match[3], 10);
+        if (y < 1380 || y > 1450) return false;
+        if (m < 1 || m > 12) return false;
+        const maxDay = m <= 6 ? 31 : 30;
+        return d >= 1 && d <= maxDay;
+      }
+
+      function normalizeJalaliDate(str) {
+        const en = toEnglishDigits(str).trim();
+        const parts = en.split('/');
+        return `${parts[0]}/${parts[1].padStart(2, '0')}/${parts[2].padStart(2, '0')}`;
+      }
+
+      // تولید شناسه یکتا
+      function generateId(prefix) {
+        return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      // ساخت امن المان DOM بدون استفاده از innerHTML برای داده‌های کاربر
+      function el(tag, attrs, children) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            if (k === 'className') node.className = v;
+            else if (k === 'textContent') node.textContent = v;
+            else if (k === 'style' && typeof v === 'object') Object.assign(node.style, v);
+            else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2).toLowerCase(), v);
+            else if (v !== false && v !== null && v !== undefined) node.setAttribute(k, v);
+          }
+        }
+        if (children !== undefined && children !== null) {
+          const list = Array.isArray(children) ? children : [children];
+          for (const child of list) {
+            if (child === null || child === undefined) continue;
+            if (typeof child === 'string' || typeof child === 'number') {
+              node.appendChild(document.createTextNode(String(child)));
+            } else {
+              node.appendChild(child);
+            }
+          }
+        }
+        return node;
+      }
+
+      /* ==========================================================================
+         ۲. لایه پایگاه‌داده ساختاریافته (IndexedDB) و مدیریت خطا
+         ========================================================================== */
+      const DB_NAME = 'MyShareAppDB_v1';
+      const DB_VERSION = 1;
+      const STORE_NAME = 'app_records';
+
+      const DEFAULT_CATEGORIES = [
+        { id: 'cat_food', name: 'خوراک و خرید روزانه', isDefault: true },
+        { id: 'cat_transport', name: 'حمل‌ونقل', isDefault: true },
+        { id: 'cat_travel', name: 'سفر و تفریح', isDefault: true },
+        { id: 'cat_shopping', name: 'خرید و لوازم', isDefault: true },
+        { id: 'cat_home', name: 'خانه و قبوض', isDefault: true },
+        { id: 'cat_other', name: 'سایر هزینه‌ها', isDefault: true }
+      ];
+
+      function openDatabase() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) {
+            reject(new Error('مرورگر از پایگاه‌داده داخلی پشتیبانی نمی‌کند.'));
+            return;
+          }
+          const request = indexedDB.open(DB_NAME, DB_VERSION);
+          request.onupgradeneeded = (event) => {
+            const db = event.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME, { keyPath: 'key' });
+            }
+          };
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error || new Error('خطا در باز کردن پایگاه‌داده'));
+        });
+      }
+
+      async function dbGet(key) {
+        try {
+          const db = await openDatabase();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const store = tx.objectStore(STORE_NAME);
+            const req = store.get(key);
+            req.onsuccess = () => resolve(req.result ? req.result.value : null);
+            req.onerror = () => reject(req.error);
+          });
+        } catch (err) {
+          console.error('خطای خواندن از دیتابیس:', err);
+          return null;
+        }
+      }
+
+      async function dbSet(key, value) {
+        try {
+          const db = await openDatabase();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            const store = tx.objectStore(STORE_NAME);
+            const req = store.put({ key, value });
+            req.onsuccess = () => resolve(true);
+            req.onerror = () => reject(req.error);
+          });
+        } catch (err) {
+          console.error('خطای نوشتن در دیتابیس:', err);
+          showToast('خطا در ذخیره‌سازی اطلاعات در پایگاه‌داده رخ داد.', 'error');
+          return false;
+        }
+      }
+
+      /* ==========================================================================
+         ۳. وضعیت سراسری برنامه (State)
+         ========================================================================== */
+      const state = {
+        currentUser: null,
+        users: [], // حساب‌های ثبت‌شده
+        groups: [], // گروه‌های کاربر
+        expenses: [], // هزینه‌ها
+        payments: [], // پرداخت‌ها و تسویه‌حساب‌ها
+        categories: [...DEFAULT_CATEGORIES],
+        settings: {
+          theme: 'emerald',
+          mode: 'system',
+          numberFormat: 'fa'
+        },
+        ui: {
+          activePage: 'dashboard',
+          groupFilter: 'active',
+          selectedGroupId: null,
+          isOnline: navigator.onLine
+        }
+      };
+
+      // کلیدهای ایزوله برای هر کاربر تا داده‌های کاربران مختلف مخلوط نشوند
+      function userStorageKey(userId) {
+        return `myshare_v1_user_data_${userId}`;
+      }
+
+      async function saveCurrentUserData() {
+        if (!state.currentUser) return false;
+        if (!navigator.onLine) {
+          showToast('اتصال اینترنت برقرار نیست. عملیات ثبت انجام نشد.', 'error');
+          return false;
+        }
+        const payload = {
+          version: 1,
+          updatedAt: new Date().toISOString(),
+          groups: state.groups,
+          expenses: state.expenses,
+          payments: state.payments,
+          categories: state.categories
+        };
+        return await dbSet(userStorageKey(state.currentUser.id), payload);
+      }
+
+      async function loadCurrentUserData(userId) {
+        const data = await dbGet(userStorageKey(userId));
+        if (data && typeof data === 'object') {
+          state.groups = Array.isArray(data.groups) ? data.groups : [];
+          state.expenses = Array.isArray(data.expenses) ? data.expenses : [];
+          state.payments = Array.isArray(data.payments) ? data.payments : [];
+          state.categories = Array.isArray(data.categories) && data.categories.length > 0
+            ? data.categories
+            : [...DEFAULT_CATEGORIES];
+        } else {
+          state.groups = [];
+          state.expenses = [];
+          state.payments = [];
+          state.categories = [...DEFAULT_CATEGORIES];
+        }
+      }
+
+      /* ==========================================================================
+         ۴. موتور محاسبات دقیق مالی (اعداد صحیح تومان، تقسیم مساوی/اختصاصی، بدهی و طلب)
+         ========================================================================== */
+      // محاسبه سهم مساوی بدون حتی ۱ تومان خطای گرد کردن
+      function calculateEqualShares(totalAmount, participantIds) {
+        const count = participantIds.length;
+        if (count === 0 || totalAmount <= 0) return [];
+        const baseShare = Math.floor(totalAmount / count);
+        let remainder = totalAmount % count;
+        return participantIds.map((memberId) => {
+          const extra = remainder > 0 ? 1 : 0;
+          if (remainder > 0) remainder--;
+          return {
+            memberId,
+            amount: baseShare + extra
+          };
+        });
+      }
+
+      // محاسبه تراز مالی و بدهی‌های هر گروه بر اساس هزینه‌ها و پرداخت‌های تأییدشده
+      function computeGroupBalances(groupId) {
+        const group = state.groups.find(g => g.id === groupId);
+        if (!group) return { memberBalances: [], debts: [] };
+
+        const groupExpenses = state.expenses.filter(e => e.groupId === groupId);
+        const groupPayments = state.payments.filter(p => p.groupId === groupId);
+
+        // محاسبه خالص پرداختی و سهم هر عضو
+        const stats = {};
+        group.members.forEach(m => {
+          stats[m.id] = {
+            member: m,
+            totalPaid: 0,
+            totalShare: 0,
+            net: 0
+          };
+        });
+
+        groupExpenses.forEach(exp => {
+          if (stats[exp.payerId]) {
+            stats[exp.payerId].totalPaid += exp.amount;
+          }
+          (exp.shares || []).forEach(sh => {
+            if (stats[sh.memberId]) {
+              stats[sh.memberId].totalShare += sh.amount;
+            }
+          });
+        });
+
+        // محاسبه بدهی‌های خام (بدهکار -> طلبکار) از روی هزینه‌ها
+        // برای شفافیت کامل، بدهی‌های جفتی (Pairwise) محاسبه و ساده‌سازی می‌شوند
+        const pairwiseGross = {}; // key: "fromId|toId" -> amount
+        groupExpenses.forEach(exp => {
+          const payerId = exp.payerId;
+          (exp.shares || []).forEach(sh => {
+            if (sh.memberId !== payerId && sh.amount > 0) {
+              const key = `${sh.memberId}|${payerId}`;
+              pairwiseGross[key] = (pairwiseGross[key] || 0) + sh.amount;
+            }
+          });
+        });
+
+        // خالص‌سازی بدهی متقابل دو نفر به یکدیگر (مثلاً اگر الف ۱۰۰ به ب بدهکار است و ب ۴۰ به الف، الف ۶۰ به ب بدهکار است)
+        const netPairs = [];
+        const visited = new Set();
+        group.members.forEach(m1 => {
+          group.members.forEach(m2 => {
+            if (m1.id === m2.id) return;
+            const pairKey = [m1.id, m2.id].sort().join('::');
+            if (visited.has(pairKey)) return;
+            visited.add(pairKey);
+
+            const aToB = pairwiseGross[`${m1.id}|${m2.id}`] || 0;
+            const bToA = pairwiseGross[`${m2.id}|${m1.id}`] || 0;
+            if (aToB > bToA) {
+              netPairs.push({ fromMember: m1, toMember: m2, initialAmount: aToB - bToA });
+            } else if (bToA > aToB) {
+              netPairs.push({ fromMember: m2, toMember: m1, initialAmount: bToA - aToB });
+            }
+          });
+        });
+
+        // اعمال پرداخت‌های ثبت‌شده روی هر رابطه بدهکاری
+        const debts = netPairs.map(pair => {
+          const relatedPayments = groupPayments.filter(
+            p => p.fromMemberId === pair.fromMember.id && p.toMemberId === pair.toMember.id
+          );
+          const approvedPaid = relatedPayments
+            .filter(p => p.status === 'approved')
+            .reduce((sum, p) => sum + p.amount, 0);
+          const pendingPaid = relatedPayments
+            .filter(p => p.status === 'pending')
+            .reduce((sum, p) => sum + p.amount, 0);
+
+          const remaining = Math.max(0, pair.initialAmount - approvedPaid);
+          let status = 'unpaid';
+          if (remaining === 0) {
+            status = 'settled';
+          } else if (pendingPaid > 0) {
+            status = 'pending_approval';
+          } else if (approvedPaid > 0) {
+            status = 'partial';
+          }
+
+          return {
+            id: `${groupId}_${pair.fromMember.id}_${pair.toMember.id}`,
+            groupId,
+            groupName: group.name,
+            fromMember: pair.fromMember,
+            toMember: pair.toMember,
+            initialAmount: pair.initialAmount,
+            approvedPaid,
+            pendingPaid,
+            remaining,
+            status
+          };
+        });
+
+        // محاسبه تراز نهایی هر عضو با احتساب پرداخت‌های تأییدشده
+        Object.values(stats).forEach(st => {
+          const sentApproved = groupPayments
+            .filter(p => p.fromMemberId === st.member.id && p.status === 'approved')
+            .reduce((s, p) => s + p.amount, 0);
+          const receivedApproved = groupPayments
+            .filter(p => p.toMemberId === st.member.id && p.status === 'approved')
+            .reduce((s, p) => s + p.amount, 0);
+          st.net = (st.totalPaid - st.totalShare) + sentApproved - receivedApproved;
+        });
+
+        return {
+          memberBalances: Object.values(stats),
+          debts
+        };
+      }
+
+      // تجمیع تمام بدهی‌ها و طلب‌ها در کل گروه‌های فعال
+      function computeAllDebts() {
+        let all = [];
+        state.groups.filter(g => !g.archived).forEach(g => {
+          const res = computeGroupBalances(g.id);
+          all = all.concat(res.debts);
+        });
+        return all;
+      }
+
+      /* ==========================================================================
+         ۵. مدیریت تم، حالت روشن/تاریک و اعلان‌ها (Toast)
+         ========================================================================== */
+      function applyThemeAndMode() {
+        const theme = state.settings.theme || 'emerald';
+        const mode = state.settings.mode || 'system';
+        let resolvedMode = mode;
+        if (mode === 'system') {
+          resolvedMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-mode', resolvedMode);
+        try {
+          localStorage.setItem('myshare_v1_theme', theme);
+          localStorage.setItem('myshare_v1_mode', mode);
+          localStorage.setItem('myshare_v1_numfmt', state.settings.numberFormat || 'fa');
+        } catch (e) {}
+      }
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const toast = el('div', { className: `toast ${type}` }, [
+          el('span', { textContent: message }),
+          el('button', {
+            type: 'button',
+            className: 'btn-sm',
+            'aria-label': 'بستن پیام',
+            textContent: '×',
+            style: { fontSize: '18px', minHeight: '28px', padding: '0 6px' },
+            onClick: () => toast.remove()
+          })
+        ]);
+        container.appendChild(toast);
+        setTimeout(() => {
+          if (toast.parentNode) toast.remove();
+        }, 4200);
+      }
+
+      /* ==========================================================================
+         ۶. سیستم مودال و پنجره تأیید (بدون استفاده از alert/confirm)
+         ========================================================================== */
+      let lastFocusedElement = null;
+
+      function openModal({ title, bodyNodes, footerNodes }) {
+        lastFocusedElement = document.activeElement;
+        const modal = document.getElementById('appModal');
+        const titleEl = document.getElementById('modalTitle');
+        const bodyEl = document.getElementById('modalBody');
+        const footerEl = document.getElementById('modalFooter');
+
+        titleEl.textContent = title;
+        bodyEl.innerHTML = '';
+        footerEl.innerHTML = '';
+
+        if (Array.isArray(bodyNodes)) bodyNodes.forEach(n => n && bodyEl.appendChild(n));
+        else if (bodyNodes) bodyEl.appendChild(bodyNodes);
+
+        if (Array.isArray(footerNodes)) footerNodes.forEach(n => n && footerEl.appendChild(n));
+        else if (footerNodes) footerEl.appendChild(footerNodes);
+
+        modal.classList.add('open');
+        const firstInput = bodyEl.querySelector('input, select, textarea, button');
+        if (firstInput) firstInput.focus();
+      }
+
+      function closeModal() {
+        const modal = document.getElementById('appModal');
+        modal.classList.remove('open');
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+          lastFocusedElement.focus();
+        }
+      }
+
+      function confirmAction({ title, message, confirmText = 'تأیید و انجام', danger = true, onConfirm }) {
+        const cancelBtn = el('button', {
+          type: 'button',
+          className: 'btn-outline',
+          textContent: 'انصراف',
+          onClick: closeModal
+        });
+        const okBtn = el('button', {
+          type: 'button',
+          className: danger ? 'btn-danger' : 'btn-primary',
+          textContent: confirmText,
+          onClick: async () => {
+            okBtn.disabled = true;
+            await onConfirm();
+            closeModal();
+          }
+        });
+        openModal({
+          title,
+          bodyNodes: el('p', { textContent: message, style: { lineHeight: '1.8' } }),
+          footerNodes: [cancelBtn, okBtn]
+        });
+      }
+
+      /* ==========================================================================
+         ۷. احراز هویت واقعی، ثبت‌نام، ورود و خروج
+         ========================================================================== */
+      let authMode = 'register';
+      let selectedAuthTheme = 'emerald';
+
+      function initAuthUI() {
+        const tabReg = document.getElementById('tabRegisterBtn');
+        const tabLog = document.getElementById('tabLoginBtn');
+        const nameGroup = document.getElementById('authNameGroup');
+        const extraFields = document.getElementById('registerExtraFields');
+        const submitBtn = document.getElementById('authSubmitBtn');
+
+        function switchAuthMode(mode) {
+          authMode = mode;
+          tabReg.classList.toggle('active', mode === 'register');
+          tabLog.classList.toggle('active', mode === 'login');
+          nameGroup.classList.toggle('hidden', mode === 'login');
+          extraFields.classList.toggle('hidden', mode === 'login');
+          submitBtn.textContent = mode === 'register' ? 'ایجاد حساب و ورود به برنامه' : 'ورود به حساب کاربری';
+          clearAuthErrors();
+        }
+
+        tabReg.addEventListener('click', () => switchAuthMode('register'));
+        tabLog.addEventListener('click', () => switchAuthMode('login'));
+
+        document.querySelectorAll('[data-pick-theme]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedAuthTheme = btn.getAttribute('data-pick-theme');
+            document.querySelectorAll('[data-pick-theme]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.settings.theme = selectedAuthTheme;
+            applyThemeAndMode();
+          });
+        });
+
+        document.getElementById('authForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          clearAuthErrors();
+
+          if (!navigator.onLine) {
+            showToast('برای ورود یا ثبت‌نام اتصال اینترنت لازم است.', 'error');
+            return;
+          }
+
+          const displayName = document.getElementById('authDisplayName').value.trim();
+          const identifier = toEnglishDigits(document.getElementById('authIdentifier').value).trim().toLowerCase();
+          const password = document.getElementById('authPassword').value;
+          const cardRaw = toEnglishDigits(document.getElementById('authCardNumber').value).replace(/[\s-]/g, '');
+
+          let hasError = false;
+
+          if (authMode === 'register') {
+            if (displayName.length < 2 || displayName.length > 30) {
+              document.getElementById('errAuthName').textContent = 'نام باید بین ۲ تا ۳۰ نویسه باشد.';
+              hasError = true;
+            }
+          }
+
+          const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier);
+          const isMobile = /^09\d{9}$/.test(identifier);
+          if (!isEmail && !isMobile) {
+            document.getElementById('errAuthIdentifier').textContent = 'لطفاً شماره موبایل معتبر (مثلاً 09123456789) یا ایمیل صحیح وارد کنید.';
+            hasError = true;
+          }
+
+          if (!password || password.length < 6) {
+            document.getElementById('errAuthPassword').textContent = 'گذرواژه باید حداقل ۶ نویسه باشد.';
+            hasError = true;
+          }
+
+          if (authMode === 'register' && cardRaw.length > 0 && !/^\d{16}$/.test(cardRaw)) {
+            document.getElementById('errAuthCard').textContent = 'شماره کارت واردشده معتبر نیست.';
+            hasError = true;
+          }
+
+          if (hasError) return;
+
+          const users = (await dbGet('myshare_v1_accounts')) || [];
+
+          if (authMode === 'register') {
+            const exists = users.find(u => u.identifier === identifier);
+            if (exists) {
+              document.getElementById('errAuthIdentifier').textContent = 'این شماره موبایل یا ایمیل قبلاً ثبت شده است. از تب ورود استفاده کنید.';
+              return;
+            }
+            const newUser = {
+              id: generateId('usr'),
+              displayName,
+              identifier,
+              password,
+              cardNumber: cardRaw,
+              theme: selectedAuthTheme,
+              createdAt: new Date().toISOString()
+            };
+            users.push(newUser);
+            await dbSet('myshare_v1_accounts', users);
+            await dbSet('myshare_v1_session', newUser.id);
+            state.currentUser = newUser;
+            state.settings.theme = selectedAuthTheme;
+            applyThemeAndMode();
+            await loadCurrentUserData(newUser.id);
+            enterMainApp();
+            showToast(`خوش آمدید ${newUser.displayName}! حساب شما با موفقیت ایجاد شد.`, 'success');
+          } else {
+            const matched = users.find(u => u.identifier === identifier && u.password === password);
+            if (!matched) {
+              document.getElementById('errAuthPassword').textContent = 'شناسه حساب یا گذرواژه نادرست است.';
+              return;
+            }
+            await dbSet('myshare_v1_session', matched.id);
+            state.currentUser = matched;
+            if (matched.theme) {
+              state.settings.theme = matched.theme;
+              applyThemeAndMode();
+            }
+            await loadCurrentUserData(matched.id);
+            enterMainApp();
+            showToast(`سلام ${matched.displayName}، خوش آمدید!`, 'success');
+          }
+        });
+      }
+
+      function clearAuthErrors() {
+        ['errAuthName', 'errAuthIdentifier', 'errAuthPassword', 'errAuthCard'].forEach(id => {
+          const node = document.getElementById(id);
+          if (node) node.textContent = '';
+        });
+      }
+
+      function enterMainApp() {
+        document.getElementById('authSection').classList.add('hidden');
+        document.getElementById('appShell').classList.remove('hidden');
+        document.getElementById('sidebarUserName').textContent = state.currentUser.displayName;
+        document.getElementById('sidebarUserSub').textContent = formatDigits(state.currentUser.identifier);
+        navigateTo('dashboard');
+      }
+
+      /* ==========================================================================
+         ۸. ناوبری بین صفحات و رندرینگ بخش‌ها
+         ========================================================================== */
+      const PAGE_TITLES = {
+        dashboard: 'داشبورد',
+        groups: 'گروه‌ها',
+        expenses: 'هزینه‌ها',
+        debts: 'بدهی‌ها و پرداخت‌ها',
+        settings: 'تنظیمات و حساب کاربری'
+      };
+
+      function navigateTo(pageKey) {
+        if (!PAGE_TITLES[pageKey]) pageKey = 'dashboard';
+        state.ui.activePage = pageKey;
+        if (pageKey !== 'groups') {
+          state.ui.selectedGroupId = null;
+        }
+
+        document.getElementById('headerPageTitle').textContent = PAGE_TITLES[pageKey];
+
+        document.querySelectorAll('.app-page').forEach(sec => {
+          sec.classList.toggle('hidden', sec.id !== `page-${pageKey}`);
+        });
+
+        document.querySelectorAll('[data-nav]').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-nav') === pageKey);
+        });
+
+        updateDemoButtonsVisibility();
+        renderActivePage();
+      }
+
+      function renderActivePage() {
+        const page = state.ui.activePage;
+        if (page === 'dashboard') renderDashboard();
+        else if (page === 'groups') renderGroupsPage();
+        else if (page === 'expenses') renderExpensesPage();
+        else if (page === 'debts') renderDebtsPage();
+        else if (page === 'settings') renderSettingsPage();
+      }
+
+      function updateDemoButtonsVisibility() {
+        const hasDemo = state.groups.some(g => g.isDemo);
+        document.getElementById('clearDemoBtn').classList.toggle('hidden', !hasDemo);
+      }
+
+      /* ==========================================================================
+         ۹. رندر صفحه داشبورد
+         ========================================================================== */
+      function renderDashboard() {
+        const activeGroups = state.groups.filter(g => !g.archived);
+        const activeGroupIds = new Set(activeGroups.map(g => g.id));
+        const activeExpenses = state.expenses.filter(e => activeGroupIds.has(e.groupId));
+        const totalExpensesSum = activeExpenses.reduce((s, e) => s + e.amount, 0);
+
+        const allDebts = computeAllDebts();
+        let myUnpaidDebt = 0;
+        let myUnpaidCredit = 0;
+
+        allDebts.forEach(d => {
+          if (d.fromMember.userId === state.currentUser.id && d.remaining > 0) {
+            myUnpaidDebt += d.remaining;
+          }
+          if (d.toMember.userId === state.currentUser.id && d.remaining > 0) {
+            myUnpaidCredit += d.remaining;
+          }
+        });
+
+        const kpiContainer = document.getElementById('dashboardKpis');
+        kpiContainer.innerHTML = '';
+
+        const kpis = [
+          {
+            label: 'مجموع هزینه‌های ثبت‌شده',
+            value: formatToman(totalExpensesSum),
+            color: 'var(--primary)',
+            bg: 'var(--secondary)'
+          },
+          {
+            label: 'مجموع بدهی‌های پرداخت‌نشده شما',
+            value: formatToman(myUnpaidDebt),
+            color: 'var(--danger)',
+            bg: 'rgba(217, 119, 87, 0.16)'
+          },
+          {
+            label: 'مجموع طلب‌های دریافت‌نشده شما',
+            value: formatToman(myUnpaidCredit),
+            color: 'var(--success)',
+            bg: 'rgba(35, 132, 91, 0.16)'
+          },
+          {
+            label: 'تعداد گروه‌های فعال',
+            value: formatDigits(activeGroups.length) + ' گروه',
+            color: 'var(--accent-text)',
+            bg: 'rgba(229, 169, 77, 0.25)'
+          }
+        ];
+
+        kpis.forEach(item => {
+          kpiContainer.appendChild(
+            el('div', { className: 'kpi-card' }, [
+              el('div', {}, [
+                el('div', { className: 'kpi-label', textContent: item.label }),
+                el('div', { className: 'kpi-value', textContent: item.value, style: { color: item.color } })
+              ]),
+              el('div', { className: 'kpi-icon', style: { backgroundColor: item.bg, color: item.color } }, [
+                el('span', { style: { fontWeight: '800', fontSize: '18px' }, textContent: '﷼' })
+              ])
+            ])
+          );
+        });
+
+        // نمودار دسته‌بندی‌ها
+        const catContainer = document.getElementById('categoryChartContainer');
+        catContainer.innerHTML = '';
+        if (activeExpenses.length === 0) {
+          catContainer.appendChild(createEmptyState('هنوز هزینه‌ای ثبت نشده است', 'پس از ثبت اولین هزینه، سهم هر دسته‌بندی در این نمودار نمایش داده می‌شود.'));
+        } else {
+          const byCat = {};
+          activeExpenses.forEach(e => {
+            const cat = state.categories.find(c => c.id === e.categoryId);
+            const catName = cat ? cat.name : 'سایر هزینه‌ها';
+            byCat[catName] = (byCat[catName] || 0) + e.amount;
+          });
+          const sortedCats = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+          const barsWrap = el('div', { className: 'chart-bar-wrap' });
+          sortedCats.forEach(([name, sum]) => {
+            const pct = totalExpensesSum > 0 ? Math.round((sum / totalExpensesSum) * 100) : 0;
+            barsWrap.appendChild(
+              el('div', { className: 'chart-row' }, [
+                el('div', { className: 'chart-row-head' }, [
+                  el('span', { textContent: name }),
+                  el('span', { textContent: `${formatToman(sum)} (${formatDigits(pct)}٪)` })
+                ]),
+                el('div', { className: 'chart-track' }, [
+                  el('div', { className: 'chart-fill', style: { width: `${pct}%` } })
+                ])
+              ])
+            );
+          });
+          catContainer.appendChild(barsWrap);
+        }
+
+        // نمودار بازه زمانی
+        renderTimelineChart(activeExpenses);
+
+        // آخرین هزینه‌ها
+        const recentExpWrap = document.getElementById('dashRecentExpenses');
+        recentExpWrap.innerHTML = '';
+        const latestExpenses = [...activeExpenses].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 4);
+        if (latestExpenses.length === 0) {
+          recentExpWrap.appendChild(createEmptyState('فهرست هزینه‌ها خالی است', 'برای شروع، یک گروه بسازید و هزینه جدید ثبت کنید.'));
+        } else {
+          const list = el('div', { className: 'item-list' });
+          latestExpenses.forEach(exp => {
+            const grp = state.groups.find(g => g.id === exp.groupId);
+            const payer = grp ? grp.members.find(m => m.id === exp.payerId) : null;
+            list.appendChild(
+              el('div', { className: 'list-row' }, [
+                el('div', {}, [
+                  el('div', { style: { fontWeight: '800' }, textContent: exp.title }),
+                  el('div', { className: 'list-row-meta' }, [
+                    el('span', { textContent: `گروه: ${grp ? grp.name : 'نامشخص'}` }),
+                    el('span', { textContent: `• پرداخت‌کننده: ${payer ? payer.name : 'نامشخص'}` }),
+                    el('span', { textContent: `• تاریخ: ${formatDigits(exp.date)}` })
+                  ])
+                ]),
+                el('div', { style: { fontWeight: '800', color: 'var(--primary)' }, textContent: formatToman(exp.amount) })
+              ])
+            );
+          });
+          recentExpWrap.appendChild(list);
+        }
+
+        // خلاصه تسویه و آخرین پرداخت‌ها
+        const recentPayWrap = document.getElementById('dashRecentPayments');
+        recentPayWrap.innerHTML = '';
+        const pendingApprovalCount = allDebts.filter(d => d.toMember.userId === state.currentUser.id && d.status === 'pending_approval').length;
+        const summaryRow = el('div', {
+          style: {
+            padding: '10px 12px',
+            borderRadius: 'var(--radius-md)',
+            backgroundColor: 'var(--bg-subtle)',
+            marginBottom: '12px',
+            fontSize: '13px',
+            fontWeight: '700'
+          },
+          textContent: pendingApprovalCount > 0
+            ? `شما ${formatDigits(pendingApprovalCount)} پرداخت در انتظار تأیید دریافت دارید.`
+            : `تعداد کل روابط بدهکاری باز: ${formatDigits(allDebts.filter(d => d.remaining > 0).length)} مورد`
+        });
+        recentPayWrap.appendChild(summaryRow);
+
+        const latestPayments = [...state.payments].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 3);
+        if (latestPayments.length === 0) {
+          recentPayWrap.appendChild(createEmptyState('پرداختی ثبت نشده است', 'پرداخت‌های تسویه‌حساب در اینجا نمایش داده می‌شوند.'));
+        } else {
+          const list = el('div', { className: 'item-list' });
+          latestPayments.forEach(pay => {
+            const grp = state.groups.find(g => g.id === pay.groupId);
+            const fromM = grp ? grp.members.find(m => m.id === pay.fromMemberId) : null;
+            const toM = grp ? grp.members.find(m => m.id === pay.toMemberId) : null;
+            list.appendChild(
+              el('div', { className: 'list-row' }, [
+                el('div', {}, [
+                  el('div', { style: { fontWeight: '700' }, textContent: `${fromM ? fromM.name : '؟'} ← ${toM ? toM.name : '؟'}` }),
+                  el('div', { className: 'list-row-meta' }, [
+                    el('span', { textContent: formatDigits(pay.date) }),
+                    el('span', { className: pay.status === 'approved' ? 'badge badge-success' : 'badge badge-warning', textContent: pay.status === 'approved' ? 'تأییدشده' : 'در انتظار تأیید' })
+                  ])
+                ]),
+                el('div', { style: { fontWeight: '800' }, textContent: formatToman(pay.amount) })
+              ])
+            );
+          });
+          recentPayWrap.appendChild(list);
+        }
+      }
+
+      function renderTimelineChart(activeExpenses) {
+        const container = document.getElementById('timelineChartContainer');
+        container.innerHTML = '';
+        const period = document.getElementById('dashTimePeriodSelect').value;
+
+        if (activeExpenses.length === 0) {
+          container.appendChild(createEmptyState('داده‌ای برای نمودار زمانی وجود ندارد', 'با ثبت هزینه‌ها، روند مخارج بر اساس تاریخ شمسی ترسیم می‌شود.'));
+          return;
+        }
+
+        // گروه‌بندی بر اساس تاریخ شمسی
+        const buckets = {};
+        activeExpenses.forEach(exp => {
+          const d = normalizeJalaliDate(exp.date); // YYYY/MM/DD
+          let key = d;
+          if (period === 'monthly') {
+            key = d.slice(0, 7); // YYYY/MM
+          } else if (period === 'weekly') {
+            const day = parseInt(d.slice(8, 10), 10);
+            const weekNum = Math.ceil(day / 7);
+            key = `${d.slice(0, 7)} - هفته ${weekNum}`;
+          }
+          buckets[key] = (buckets[key] || 0) + exp.amount;
+        });
+
+        const entries = Object.entries(buckets).sort((a, b) => a[0].localeCompare(b[0])).slice(-6);
+        const maxVal = Math.max(...entries.map(e => e[1]), 1);
+        const wrap = el('div', { className: 'chart-bar-wrap' });
+
+        entries.forEach(([label, val]) => {
+          const pct = Math.round((val / maxVal) * 100);
+          wrap.appendChild(
+            el('div', { className: 'chart-row' }, [
+              el('div', { className: 'chart-row-head' }, [
+                el('span', { textContent: formatDigits(label) }),
+                el('span', { textContent: formatToman(val) })
+              ]),
+              el('div', { className: 'chart-track' }, [
+                el('div', { className: 'chart-fill', style: { width: `${pct}%`, backgroundColor: 'var(--accent)' } })
+              ])
+            ])
+          );
+        });
+        container.appendChild(wrap);
+      }
+
+      /* ==========================================================================
+         ۱۰. رندر و مدیریت صفحه گروه‌ها
+         ========================================================================== */
+      function renderGroupsPage() {
+        const listView = document.getElementById('groupsListView');
+        const detailView = document.getElementById('groupDetailView');
+
+        if (state.ui.selectedGroupId) {
+          listView.classList.add('hidden');
+          detailView.classList.remove('hidden');
+          renderGroupDetail(state.ui.selectedGroupId);
+          return;
+        }
+
+        detailView.classList.add('hidden');
+        listView.classList.remove('hidden');
+        listView.innerHTML = '';
+
+        const isArchivedTab = state.ui.groupFilter === 'archived';
+        document.getElementById('tabActiveGroups').classList.toggle('active', !isArchivedTab);
+        document.getElementById('tabArchivedGroups').classList.toggle('active', isArchivedTab);
+
+        const filtered = state.groups.filter(g => Boolean(g.archived) === isArchivedTab);
+
+        if (filtered.length === 0) {
+          listView.style.display = 'block';
+          listView.appendChild(
+            createEmptyState(
+              isArchivedTab ? 'گروه بایگانی‌شده‌ای وجود ندارد' : 'هنوز هیچ گروهی نساخته‌اید',
+              isArchivedTab ? 'گروه‌هایی که تسویه شوند را می‌توانید بایگانی کنید.' : 'برای تقسیم هزینه‌های سفر، خانه یا دورهمی، اولین گروه خود را ایجاد کنید.',
+              !isArchivedTab ? el('button', {
+                type: 'button',
+                className: 'btn-primary',
+                textContent: 'ایجاد اولین گروه',
+                onClick: () => openGroupModal()
+              }) : null
+            )
+          );
+          return;
+        }
+
+        listView.style.display = 'grid';
+        filtered.forEach(group => {
+          const groupExpenses = state.expenses.filter(e => e.groupId === group.id);
+          const totalSum = groupExpenses.reduce((s, e) => s + e.amount, 0);
+          const { memberBalances } = computeGroupBalances(group.id);
+          const myBalObj = memberBalances.find(b => b.member.userId === state.currentUser.id);
+          const myNet = myBalObj ? myBalObj.net : 0;
+
+          let statusBadge;
+          if (myNet > 0) statusBadge = el('span', { className: 'badge badge-success', textContent: `طلبکار: ${formatToman(myNet)}` });
+          else if (myNet < 0) statusBadge = el('span', { className: 'badge badge-danger', textContent: `بدهکار: ${formatToman(Math.abs(myNet))}` });
+          else statusBadge = el('span', { className: 'badge badge-neutral', textContent: 'تراز صفر (تسویه)' });
+
+          const card = el('div', { className: 'card', style: { display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '14px' } }, [
+            el('div', {}, [
+              el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px', marginBottom: '6px' } }, [
+                el('h3', { style: { fontSize: '16px', fontWeight: '800' }, textContent: group.name }),
+                group.isDemo ? el('span', { className: 'badge badge-warning', textContent: 'نمونه' }) : null
+              ]),
+              group.description ? el('p', { style: { fontSize: '13px', color: 'var(--text-muted)', marginBottom: '10px' }, textContent: group.description }) : null,
+              el('div', { className: 'list-row-meta', style: { marginBottom: '10px' } }, [
+                el('span', { textContent: `تعداد اعضا: ${formatDigits(group.members.length)} نفر` }),
+                el('span', { textContent: `• تعداد هزینه‌ها: ${formatDigits(groupExpenses.length)}` })
+              ]),
+              el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' } }, [
+                el('span', { style: { fontWeight: '800', fontSize: '14px' }, textContent: `جمع کل: ${formatToman(totalSum)}` }),
+                statusBadge
+              ])
+            ]),
+            el('div', { style: { display: 'flex', gap: '8px', borderTop: '1px solid var(--border-color)', paddingTop: '12px' } }, [
+              el('button', {
+                type: 'button',
+                className: 'btn-primary btn-sm',
+                style: { flex: '1' },
+                textContent: 'مشاهده جزئیات و اعضا',
+                onClick: () => {
+                  state.ui.selectedGroupId = group.id;
+                  renderGroupsPage();
+                }
+              }),
+              el('button', {
+                type: 'button',
+                className: 'btn-outline btn-sm',
+                'aria-label': `ویرایش گروه ${group.name}`,
+                textContent: 'ویرایش',
+                onClick: () => openGroupModal(group)
+              })
+            ])
+          ]);
+          listView.appendChild(card);
+        });
+      }
+
+      function renderGroupDetail(groupId) {
+        const group = state.groups.find(g => g.id === groupId);
+        if (!group) {
+          state.ui.selectedGroupId = null;
+          renderGroupsPage();
+          return;
+        }
+
+        const container = document.getElementById('groupDetailView');
+        container.innerHTML = '';
+
+        const { memberBalances, debts } = computeGroupBalances(group.id);
+        const groupExpenses = state.expenses.filter(e => e.groupId === group.id);
+        const totalSum = groupExpenses.reduce((s, e) => s + e.amount, 0);
+
+        // نوار بالای جزئیات گروه
+        const topBar = el('div', { className: 'card' }, [
+          el('div', { className: 'card-header' }, [
+            el('div', { style: { display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' } }, [
+              el('button', {
+                type: 'button',
+                className: 'btn-outline btn-sm',
+                textContent: '→ بازگشت به گروه‌ها',
+                onClick: () => {
+                  state.ui.selectedGroupId = null;
+                  renderGroupsPage();
+                }
+              }),
+              el('h2', { className: 'card-title', textContent: group.name })
+            ]),
+            el('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' } }, [
+              el('button', {
+                type: 'button',
+                className: 'btn-primary btn-sm',
+                textContent: '+ ثبت هزینه در این گروه',
+                onClick: () => openExpenseModal(null, group.id)
+              }),
+              el('button', {
+                type: 'button',
+                className: 'btn-outline btn-sm',
+                textContent: 'ویرایش گروه',
+                onClick: () => openGroupModal(group)
+              }),
+              el('button', {
+                type: 'button',
+                className: 'btn-outline btn-sm',
+                textContent: group.archived ? 'خروج از بایگانی' : 'بایگانی گروه',
+                onClick: async () => {
+                  group.archived = !group.archived;
+                  await saveCurrentUserData();
+                  showToast(group.archived ? 'گروه بایگانی شد.' : 'گروه به فهرست فعال بازگشت.', 'success');
+                  renderGroupsPage();
+                }
+              }),
+              el('button', {
+                type: 'button',
+                className: 'btn-danger btn-sm',
+                textContent: 'حذف گروه',
+                onClick: () => {
+                  confirmAction({
+                    title: 'حذف کامل گروه',
+                    message: `آیا از حذف گروه «${group.name}» و تمام هزینه‌ها و پرداخت‌های وابسته به آن مطمئن هستید؟ این عملیات قابل بازگشت نیست.`,
+                    confirmText: 'بله، گروه حذف شود',
+                    onConfirm: async () => {
+                      state.groups = state.groups.filter(g => g.id !== group.id);
+                      state.expenses = state.expenses.filter(e => e.groupId !== group.id);
+                      state.payments = state.payments.filter(p => p.groupId !== group.id);
+                      await saveCurrentUserData();
+                      state.ui.selectedGroupId = null;
+                      showToast('گروه و اطلاعات مرتبط حذف شدند.', 'success');
+                      renderGroupsPage();
+                    }
+                  });
+                }
+              })
+            ])
+          ]),
+          group.description ? el('p', { style: { color: 'var(--text-muted)', marginBottom: '12px' }, textContent: group.description }) : null,
+          el('div', { style: { display: 'flex', gap: '16px', flexWrap: 'wrap', fontWeight: '700', fontSize: '14px' } }, [
+            el('span', { textContent: `مجموع هزینه‌های گروه: ${formatToman(totalSum)}` }),
+            el('span', { textContent: `تعداد اعضا: ${formatDigits(group.members.length)} نفر` }),
+            el('span', { textContent: `تاریخ ایجاد: ${formatDigits(group.createdDate)}` })
+          ])
+        ]);
+
+        container.appendChild(topBar);
+
+        // مدیریت اعضا و تراز مالی آن‌ها
+        const membersCard = el('div', { className: 'card' }, [
+          el('div', { className: 'card-header' }, [
+            el('h3', { className: 'card-title', textContent: 'اعضای گروه و وضعیت مالی' }),
+            el('button', {
+              type: 'button',
+              className: 'btn-secondary btn-sm',
+              textContent: '+ افزودن عضو جدید',
+              onClick: () => openAddMemberModal(group)
+            })
+          ])
+        ]);
+
+        const membersList = el('div', { className: 'item-list' });
+        memberBalances.forEach(({ member, totalPaid, totalShare, net }) => {
+          const isAdmin = group.adminMemberId === member.id;
+          let netBadge;
+          if (net > 0) netBadge = el('span', { className: 'badge badge-success', textContent: `طلبکار: ${formatToman(net)}` });
+          else if (net < 0) netBadge = el('span', { className: 'badge badge-danger', textContent: `بدهکار: ${formatToman(Math.abs(net))}` });
+          else netBadge = el('span', { className: 'badge badge-neutral', textContent: 'تسویه کامل' });
+
+          const actionBtns = [];
+          if (!isAdmin) {
+            actionBtns.push(
+              el('button', {
+                type: 'button',
+                className: 'btn-outline btn-sm',
+                textContent: 'تعیین به‌عنوان مدیر',
+                onClick: async () => {
+                  group.adminMemberId = member.id;
+                  await saveCurrentUserData();
+                  showToast(`${member.name} به‌عنوان مدیر گروه انتخاب شد.`, 'success');
+                  renderGroupDetail(group.id);
+                }
+              })
+            );
+          }
+          if (!member.userId && group.members.length > 1) {
+            actionBtns.push(
+              el('button', {
+                type: 'button',
+                className: 'btn-outline btn-sm',
+                style: { color: 'var(--danger)' },
+                textContent: 'حذف عضو',
+                onClick: () => {
+                  const hasHistory = groupExpenses.some(e => e.payerId === member.id || e.shares.some(s => s.memberId === member.id));
+                  if (hasHistory) {
+                    showToast('این عضو در هزینه‌های گروه مشارکت دارد و قابل حذف نیست.', 'warning');
+                    return;
+                  }
+                  confirmAction({
+                    title: 'حذف عضو از گروه',
+                    message: `آیا از حذف «${member.name}» از گروه مطمئن هستید؟`,
+                    confirmText: 'حذف عضو',
+                    onConfirm: async () => {
+                      group.members = group.members.filter(m => m.id !== member.id);
+                      if (group.adminMemberId === member.id) {
+                        group.adminMemberId = group.members[0].id;
+                      }
+                      await saveCurrentUserData();
+                      showToast('عضو از گروه حذف شد.', 'success');
+                      renderGroupDetail(group.id);
+                    }
+                  });
+                }
+              })
+            );
+          }
+
+          membersList.appendChild(
+            el('div', { className: 'list-row' }, [
+              el('div', {}, [
+                el('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', fontWeight: '800' } }, [
+                  el('span', { textContent: member.name }),
+                  isAdmin ? el('span', { className: 'badge badge-warning', textContent: 'مدیر گروه' }) : null,
+                  member.userId === state.currentUser.id ? el('span', { className: 'badge badge-neutral', textContent: 'شما' }) : null
+                ]),
+                el('div', { className: 'list-row-meta' }, [
+                  el('span', { textContent: `پرداختی: ${formatToman(totalPaid)}` }),
+                  el('span', { textContent: `• سهم کل: ${formatToman(totalShare)}` }),
+                  member.cardNumber ? el('span', { textContent: `• کارت: ${formatDigits(member.cardNumber)}` }) : null
+                ])
+              ]),
+              el('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' } }, [
+                netBadge,
+                ...actionBtns
+              ])
+            ])
+          );
+        });
+        membersCard.appendChild(membersList);
+        container.appendChild(membersCard);
+
+        // تسویه‌حساب‌های این گروه
+        const debtsCard = el('div', { className: 'card' }, [
+          el('div', { className: 'card-header' }, [
+            el('h3', { className: 'card-title', textContent: 'وضعیت تسویه‌حساب اعضای این گروه' })
+          ])
+        ]);
+        if (debts.length === 0) {
+          debtsCard.appendChild(createEmptyState('همه اعضا تسویه هستند', 'هیچ بدهی یا طلبی بین اعضای این گروه وجود ندارد.'));
+        } else {
+          const dList = el('div', { className: 'item-list' });
+          debts.forEach(d => dList.appendChild(buildDebtRowElement(d)));
+          debtsCard.appendChild(dList);
+        }
+        container.appendChild(debtsCard);
+      }
+
+      // مودال ایجاد یا ویرایش گروه
+      function openGroupModal(existingGroup = null) {
+        const isEdit = Boolean(existingGroup);
+        const nameInput = el('input', {
+          type: 'text',
+          id: 'grpNameInput',
+          className: 'form-control',
+          maxlength: '40',
+          value: isEdit ? existingGroup.name : '',
+          placeholder: 'مثلاً: سفر شمال پاییز ۱۴۰۵ یا مخارج آپارتمان'
+        });
+        const descInput = el('textarea', {
+          id: 'grpDescInput',
+          className: 'form-control',
+          rows: '2',
+          maxlength: '150',
+          placeholder: 'توضیح کوتاه درباره هدف گروه (اختیاری)'
+        });
+        descInput.value = isEdit ? (existingGroup.description || '') : '';
+
+        const errName = el('div', { className: 'field-error', id: 'errGrpName' });
+
+        // در حالت ایجاد گروه، کاربر می‌تواند همزمان اعضای اولیه را اضافه کند
+        let tempMembers = isEdit ? [] : [
+          {
+            id: generateId('mem'),
+            name: state.currentUser.displayName,
+            userId: state.currentUser.id,
+            cardNumber: state.currentUser.cardNumber || ''
+          }
+        ];
+
+        const membersContainer = el('div', { className: 'item-list', style: { marginTop: '8px' } });
+        const newMemInput = el('input', {
+          type: 'text',
+          className: 'form-control',
+          placeholder: 'نام هم‌گروهی (مثلاً: علی رضایی)',
+          maxlength: '30'
+        });
+
+        function renderTempMembers() {
+          membersContainer.innerHTML = '';
+          tempMembers.forEach((m, idx) => {
+            membersContainer.appendChild(
+              el('div', { className: 'list-row', style: { padding: '8px 12px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' } }, [
+                el('span', { style: { fontWeight: '700' }, textContent: m.userId ? `${m.name} (شما - مدیر)` : m.name }),
+                !m.userId ? el('button', {
+                  type: 'button',
+                  className: 'btn-outline btn-sm',
+                  style: { color: 'var(--danger)' },
+                  textContent: 'حذف',
+                  onClick: () => {
+                    tempMembers.splice(idx, 1);
+                    renderTempMembers();
+                  }
+                }) : null
+              ])
+            );
+          });
+        }
+
+        const addMemRow = el('div', { style: { display: 'flex', gap: '8px' } }, [
+          newMemInput,
+          el('button', {
+            type: 'button',
+            className: 'btn-secondary',
+            textContent: 'افزودن عضو',
+            onClick: () => {
+              const val = newMemInput.value.trim();
+              if (val.length < 2) {
+                showToast('نام عضو باید حداقل ۲ نویسه باشد.', 'warning');
+                return;
+              }
+              tempMembers.push({ id: generateId('mem'), name: val, userId: null, cardNumber: '' });
+              newMemInput.value = '';
+              renderTempMembers();
+            }
+          })
+        ]);
+
+        const bodyNodes = [
+          el('div', { className: 'form-group' }, [
+            el('label', { className: 'form-label', for: 'grpNameInput' }, ['نام گروه ', el('span', { className: 'required-star', textContent: '*' })]),
+            nameInput,
+            errName
+          ]),
+          el('div', { className: 'form-group' }, [
+            el('label', { className: 'form-label', for: 'grpDescInput', textContent: 'توضیحات گروه (اختیاری)' }),
+            descInput
+          ])
+        ];
+
+        if (!isEdit) {
+          renderTempMembers();
+          bodyNodes.push(
+            el('div', { className: 'form-group' }, [
+              el('span', { className: 'form-label', textContent: 'اعضای گروه (حداقل ۲ نفر برای تقسیم هزینه)' }),
+              addMemRow,
+              membersContainer
+            ])
+          );
+        }
+
+        const saveBtn = el('button', {
+          type: 'button',
+          className: 'btn-primary',
+          textContent: isEdit ? 'ذخیره تغییرات' : 'ایجاد گروه',
+          onClick: async () => {
+            const gName = nameInput.value.trim();
+            if (gName.length < 2 || gName.length > 40) {
+              errName.textContent = 'نام گروه باید بین ۲ تا ۴۰ نویسه باشد.';
+              return;
+            }
+            if (!isEdit && tempMembers.length < 2) {
+              errName.textContent = 'لطفاً حداقل یک هم‌گروهی دیگر به گروه اضافه کنید.';
+              return;
+            }
+
+            if (isEdit) {
+              existingGroup.name = gName;
+              existingGroup.description = descInput.value.trim();
+            } else {
+              state.groups.push({
+                id: generateId('grp'),
+                name: gName,
+                description: descInput.value.trim(),
+                members: tempMembers,
+                adminMemberId: tempMembers[0].id,
+                createdDate: getTodayJalali(),
+                archived: false,
+                isDemo: false
+              });
+            }
+
+            const ok = await saveCurrentUserData();
+            if (ok) {
+              closeModal();
+              showToast(isEdit ? 'اطلاعات گروه به‌روزرسانی شد.' : 'گروه جدید با موفقیت ایجاد شد.', 'success');
+              renderActivePage();
+            }
+          }
+        });
+
+        openModal({
+          title: isEdit ? 'ویرایش اطلاعات گروه' : 'ایجاد گروه جدید',
+          bodyNodes,
+          footerNodes: [
+            el('button', { type: 'button', className: 'btn-outline', textContent: 'انصراف', onClick: closeModal }),
+            saveBtn
+          ]
+        });
+      }
+
+      function openAddMemberModal(group) {
+        const nameInput = el('input', { type: 'text', className: 'form-control', placeholder: 'نام و نام خانوادگی عضو', maxlength: '30' });
+        const cardInput = el('input', { type: 'text', className: 'form-control', inputmode: 'numeric', placeholder: 'شماره کارت ۱۶ رقمی (اختیاری)', maxlength: '19' });
+        const errDiv = el('div', { className: 'field-error' });
+
+        const saveBtn = el('button', {
+          type: 'button',
+          className: 'btn-primary',
+          textContent: 'افزودن به گروه',
+          onClick: async () => {
+            const name = nameInput.value.trim();
+            const card = toEnglishDigits(cardInput.value).replace(/[\s-]/g, '');
+            if (name.length < 2 || name.length > 30) {
+              errDiv.textContent = 'نام عضو باید بین ۲ تا ۳۰ نویسه باشد.';
+              return;
+            }
+            if (card.length > 0 && !/^\d{16}$/.test(card)) {
+              errDiv.textContent = 'شماره کارت واردشده معتبر نیست.';
+              return;
+            }
+            group.members.push({
+              id: generateId('mem'),
+              name,
+              userId: null,
+              cardNumber: card
+            });
+            const ok = await saveCurrentUserData();
+            if (ok) {
+              closeModal();
+              showToast(`«${name}» به گروه اضافه شد.`, 'success');
+              renderGroupDetail(group.id);
+            }
+          }
+        });
+
+        openModal({
+          title: `افزودن عضو جدید به «${group.name}»`,
+          bodyNodes: [
+            el('div', { className: 'form-group' }, [
+              el('label', { className: 'form-label', textContent: 'نام عضو *' }),
+              nameInput
+            ]),
+            el('div', { className: 'form-group' }, [
+              el('label', { className: 'form-label', textContent: 'شماره کارت بانکی (اختیاری)' }),
+              cardInput,
+              errDiv
+            ])
+          ],
+          footerNodes: [
+            el('button', { type: 'button', className: 'btn-outline', textContent: 'انصراف', onClick: closeModal }),
+            saveBtn
+          ]
+        });
+      }
+
+      /* ==========================================================================
+         ۱۱. رندر و مدیریت صفحه هزینه‌ها (ثبت، ویرایش، حذف، تقسیم مساوی و اختصاصی)
+         ========================================================================== */
+      function renderExpensesPage() {
+        populateExpenseFilters();
+
+        const query = normalizePersian(document.getElementById('expSearchInput').value);
+        const groupId = document.getElementById('expGroupFilter').value;
+        const catId = document.getElementById('expCategoryFilter').value;
+        const payerNameNorm = normalizePersian(document.getElementById('expPayerFilter').value);
+        const minAmount = parseIntegerAmount(document.getElementById('expMinAmount').value);
+        const maxAmount = parseIntegerAmount(document.getElementById('expMaxAmount').value);
+        const sortBy = document.getElementById('expSortSelect').value;
+
+        let list = [...state.expenses];
+
+        if (groupId !== 'all') {
+          list = list.filter(e => e.groupId === groupId);
+        }
+        if (catId !== 'all') {
+          list = list.filter(e => e.categoryId === catId);
+        }
+        if (minAmount > 0) {
+          list = list.filter(e => e.amount >= minAmount);
+        }
+        if (maxAmount > 0) {
+          list = list.filter(e => e.amount <= maxAmount);
+        }
+
+        list = list.filter(exp => {
+          const grp = state.groups.find(g => g.id === exp.groupId);
+          const cat = state.categories.find(c => c.id === exp.categoryId);
+          const payer = grp ? grp.members.find(m => m.id === exp.payerId) : null;
+
+          if (payerNameNorm && (!payer || !normalizePersian(payer.name).includes(payerNameNorm))) {
+            return false;
+          }
+          if (!query) return true;
+
+          const haystack = normalizePersian([
+            exp.title,
+            exp.description || '',
+            exp.date,
+            String(exp.amount),
+            grp ? grp.name : '',
+            cat ? cat.name : '',
+            payer ? payer.name : ''
+          ].join(' '));
+          return haystack.includes(query);
+        });
+
+        list.sort((a, b) => {
+          if (sortBy === 'newest') return b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt);
+          if (sortBy === 'oldest') return a.date.localeCompare(b.date) || a.createdAt.localeCompare(b.createdAt);
+          if (sortBy === 'highest') return b.amount - a.amount;
+          if (sortBy === 'lowest') return a.amount - b.amount;
+          return 0;
+        });
+
+        const container = document.getElementById('expensesListContainer');
+        container.innerHTML = '';
+
+        if (list.length === 0) {
+          container.appendChild(
+            createEmptyState(
+              state.expenses.length === 0 ? 'هنوز هزینه‌ای ثبت نشده است' : 'نتیجه‌ای با این فیلترها یافت نشد',
+              state.expenses.length === 0 ? 'هزینه‌های مشترک گروه را ثبت کنید تا سهم هر نفر به‌طور خودکار محاسبه شود.' : 'فیلترها یا عبارت جست‌وجو را تغییر دهید.',
+              state.expenses.length === 0 ? el('button', {
+                type: 'button',
+                className: 'btn-primary',
+                textContent: 'ثبت اولین هزینه',
+                onClick: () => openExpenseModal()
+              }) : null
+            )
+          );
+          return;
+        }
+
+        const wrap = el('div', { className: 'item-list' });
+        list.forEach(exp => {
+          const grp = state.groups.find(g => g.id === exp.groupId);
+          const cat = state.categories.find(c => c.id === exp.categoryId);
+          const payer = grp ? grp.members.find(m => m.id === exp.payerId) : null;
+
+          wrap.appendChild(
+            el('div', { className: 'list-row' }, [
+              el('div', {}, [
+                el('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '4px' } }, [
+                  el('span', { style: { fontWeight: '800', fontSize: '15px' }, textContent: exp.title }),
+                  el('span', { className: 'badge badge-neutral', textContent: cat ? cat.name : 'سایر' }),
+                  el('span', { className: 'badge badge-success', textContent: exp.splitType === 'equal' ? 'تقسیم مساوی' : 'مبلغ اختصاصی' })
+                ]),
+                el('div', { className: 'list-row-meta' }, [
+                  el('span', { textContent: `گروه: ${grp ? grp.name : 'نامشخص'}` }),
+                  el('span', { textContent: `• پرداخت‌کننده: ${payer ? payer.name : 'نامشخص'}` }),
+                  el('span', { textContent: `• تاریخ: ${formatDigits(exp.date)}` }),
+                  el('span', { textContent: `• شرکت‌کنندگان: ${formatDigits(exp.shares.length)} نفر` })
+                ])
+              ]),
+              el('div', { style: { display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '8px' } }, [
+                el('div', { style: { fontWeight: '800', fontSize: '16px', color: 'var(--primary)' }, textContent: formatToman(exp.amount) }),
+                el('div', { className: 'list-row-actions no-print', style: { borderTop: 'none', paddingTop: '0' } }, [
+                  el('button', {
+                    type: 'button',
+                    className: 'btn-outline btn-sm',
+                    textContent: 'جزئیات سهم‌ها',
+                    onClick: () => openExpenseDetailModal(exp)
+                  }),
+                  el('button', {
+                    type: 'button',
+                    className: 'btn-outline btn-sm',
+                    textContent: 'ویرایش',
+                    onClick: () => openExpenseModal(exp)
+                  }),
+                  el('button', {
+                    type: 'button',
+                    className: 'btn-outline btn-sm',
+                    style: { color: 'var(--danger)' },
+                    textContent: 'حذف',
+                    onClick: () => {
+                      confirmAction({
+                        title: 'حذف هزینه',
+                        message: `آیا از حذف هزینه «${exp.title}» به مبلغ ${formatToman(exp.amount)} مطمئن هستید؟ بدهی‌های مرتبط مجدداً محاسبه خواهند شد.`,
+                        confirmText: 'بله، حذف شود',
+                        onConfirm: async () => {
+                          state.expenses = state.expenses.filter(e => e.id !== exp.id);
+                          await saveCurrentUserData();
+                          showToast('هزینه حذف شد و بدهی‌ها به‌روزرسانی شدند.', 'success');
+                          renderActivePage();
+                        }
+                      });
+                    }
+                  })
+                ])
+              ])
+            ])
+          );
+        });
+        container.appendChild(wrap);
+      }
+
+      function populateExpenseFilters() {
+        const grpSel = document.getElementById('expGroupFilter');
+        const curGrp = grpSel.value || 'all';
+        grpSel.innerHTML = '';
+        grpSel.appendChild(el('option', { value: 'all', textContent: 'همه گروه‌ها' }));
+        state.groups.forEach(g => grpSel.appendChild(el('option', { value: g.id, textContent: g.name })));
+        grpSel.value = curGrp;
+
+        const catSel = document.getElementById('expCategoryFilter');
+        const curCat = catSel.value || 'all';
+        catSel.innerHTML = '';
+        catSel.appendChild(el('option', { value: 'all', textContent: 'همه دسته‌بندی‌ها' }));
+        state.categories.forEach(c => catSel.appendChild(el('option', { value: c.id, textContent: c.name })));
+        catSel.value = curCat;
+
+        const payerSel = document.getElementById('expPayerFilter');
+        const curPayer = payerSel.value || '';
+        payerSel.innerHTML = '';
+        payerSel.appendChild(el('option', { value: '', textContent: 'همه پرداخت‌کنندگان' }));
+        const names = new Set();
+        state.groups.forEach(g => g.members.forEach(m => names.add(m.name)));
+        names.forEach(n => payerSel.appendChild(el('option', { value: n, textContent: n })));
+        payerSel.value = curPayer;
+      }
+
+      function openExpenseDetailModal(exp) {
+        const grp = state.groups.find(g => g.id === exp.groupId);
+        const cat = state.categories.find(c => c.id === exp.categoryId);
+        const payer = grp ? grp.members.find(m => m.id === exp.payerId) : null;
+
+        const sharesList = el('div', { className: 'item-list', style: { marginTop: '10px' } });
+        exp.shares.forEach(sh => {
+          const mem = grp ? grp.members.find(m => m.id === sh.memberId) : null;
+          sharesList.appendChild(
+            el('div', { className: 'list-row', style: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' } }, [
+              el('span', { style: { fontWeight: '700' }, textContent: mem ? mem.name : 'عضو حذف‌شده' }),
+              el('span', { style: { fontWeight: '800', color: 'var(--primary)' }, textContent: formatToman(sh.amount) })
+            ])
+          );
+        });
+
+        openModal({
+          title: `جزئیات هزینه: ${exp.title}`,
+          bodyNodes: [
+            el('div', { style: { display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '12px' } }, [
+              el('div', { textContent: `مبلغ کل: ${formatToman(exp.amount)}` }),
+              el('div', { textContent: `گروه: ${grp ? grp.name : 'نامشخص'}` }),
+              el('div', { textContent: `دسته‌بندی: ${cat ? cat.name : 'سایر'}` }),
+              el('div', { textContent: `پرداخت‌کننده: ${payer ? payer.name : 'نامشخص'}` }),
+              el('div', { textContent: `تاریخ ثبت: ${formatDigits(exp.date)}` }),
+              exp.description ? el('div', { textContent: `توضیحات: ${exp.description}` }) : null
+            ]),
+            el('h4', { style: { fontWeight: '800', marginTop: '8px' }, textContent: 'تفکیک سهم هر شرکت‌کننده:' }),
+            sharesList
+          ],
+          footerNodes: [
+            el('button', { type: 'button', className: 'btn-primary', textContent: 'بستن', onClick: closeModal })
+          ]
+        });
+      }
+
+      // مودال ثبت یا ویرایش هزینه با محاسبه زنده سهم‌ها
+      function openExpenseModal(existingExp = null, preselectedGroupId = null) {
+        const activeGroups = state.groups.filter(g => !g.archived);
+        if (activeGroups.length === 0) {
+          showToast('ابتدا باید یک گروه فعال ایجاد کنید تا هزینه را در آن ثبت نمایید.', 'warning');
+          openGroupModal();
+          return;
+        }
+
+        const isEdit = Boolean(existingExp);
+        const initialGroupId = isEdit ? existingExp.groupId : (preselectedGroupId || activeGroups[0].id);
+
+        const groupSelect = el('select', { className: 'form-control', id: 'expModalGroup' });
+        activeGroups.forEach(g => groupSelect.appendChild(el('option', { value: g.id, textContent: g.name })));
+        groupSelect.value = initialGroupId;
+
+        const titleInput = el('input', {
+          type: 'text',
+          className: 'form-control',
+          id: 'expModalTitle',
+          maxlength: '60',
+          value: isEdit ? existingExp.title : '',
+          placeholder: 'مثلاً: خرید میوه و نان، شام رستوران، بنزین'
+        });
+
+        const amountInput = el('input', {
+          type: 'text',
+          className: 'form-control',
+          id: 'expModalAmount',
+          inputmode: 'numeric',
+          value: isEdit ? String(existingExp.amount) : '',
+          placeholder: 'مبلغ به تومان (مثلاً 450000)'
+        });
+
+        const dateInput = el('input', {
+          type: 'text',
+          className: 'form-control',
+          id: 'expModalDate',
+          value: isEdit ? existingExp.date : getTodayJalali(),
+          placeholder: '۱۴۰۵/۰۹/۰۹'
+        });
+
+        const catSelect = el('select', { className: 'form-control', id: 'expModalCat' });
+        state.categories.forEach(c => catSelect.appendChild(el('option', { value: c.id, textContent: c.name })));
+        if (isEdit) catSelect.value = existingExp.categoryId;
+
+        const payerSelect = el('select', { className: 'form-control', id: 'expModalPayer' });
+
+        const splitTypeSelect = el('select', { className: 'form-control', id: 'expModalSplitType' }, [
+          el('option', { value: 'equal', textContent: 'تقسیم مساوی بین افراد انتخاب‌شده' }),
+          el('option', { value: 'custom', textContent: 'تعیین مبلغ اختصاصی برای هر نفر' })
+        ]);
+        if (isEdit) splitTypeSelect.value = existingExp.splitType;
+
+        const descInput = el('textarea', {
+          className: 'form-control',
+          id: 'expModalDesc',
+          rows: '2',
+          maxlength: '200',
+          placeholder: 'توضیحات اختیاری درباره فاکتور یا خرید...'
+        });
+        descInput.value = isEdit ? (existingExp.description || '') : '';
+
+        const participantsContainer = el('div', { className: 'item-list', style: { marginTop: '8px' } });
+        const previewSummaryBox = el('div', {
+          style: {
+            padding: '10px 12px',
+            borderRadius: 'var(--radius-md)',
+            backgroundColor: 'var(--secondary)',
+            color: 'var(--secondary-text)',
+            fontSize: '13px',
+            fontWeight: '700',
+            marginTop: '10px'
+          }
+        });
+        const errorBox = el('div', { className: 'field-error', style: { marginTop: '8px' } });
+
+        // نگهداری وضعیت انتخاب شرکت‌کنندگان و مبالغ اختصاصی
+        let selectedMemberIds = new Set();
+        let customAmounts = {};
+
+        function syncGroupMembers(resetSelection = true) {
+          const grp = state.groups.find(g => g.id === groupSelect.value) || activeGroups[0];
+          payerSelect.innerHTML = '';
+          grp.members.forEach(m => {
+            payerSelect.appendChild(el('option', { value: m.id, textContent: m.name }));
+          });
+
+          if (isEdit && existingExp.groupId === grp.id && resetSelection) {
+            payerSelect.value = existingExp.payerId;
+            selectedMemberIds = new Set(existingExp.shares.map(s => s.memberId));
+            customAmounts = {};
+            existingExp.shares.forEach(s => { customAmounts[s.memberId] = s.amount; });
+          } else if (resetSelection) {
+            const myMem = grp.members.find(m => m.userId === state.currentUser.id);
+            payerSelect.value = myMem ? myMem.id : grp.members[0].id;
+            selectedMemberIds = new Set(grp.members.map(m => m.id));
+            customAmounts = {};
+          }
+          renderParticipantsAndPreview();
+        }
+
+        function renderParticipantsAndPreview() {
+          const grp = state.groups.find(g => g.id === groupSelect.value) || activeGroups[0];
+          const totalAmount = parseIntegerAmount(amountInput.value);
+          const splitType = splitTypeSelect.value;
+
+          participantsContainer.innerHTML = '';
+          const equalMap = {};
+          if (splitType === 'equal' && totalAmount > 0 && selectedMemberIds.size > 0) {
+            const eq = calculateEqualShares(totalAmount, Array.from(selectedMemberIds));
+            eq.forEach(item => { equalMap[item.memberId] = item.amount; });
+          }
+
+          grp.members.forEach(mem => {
+            const isChecked = selectedMemberIds.has(mem.id);
+            const checkbox = el('input', {
+              type: 'checkbox',
+              checked: isChecked,
+              style: { width: '20px', height: '20px', accentColor: 'var(--primary)' },
+              onChange: (e) => {
+                if (e.target.checked) selectedMemberIds.add(mem.id);
+                else selectedMemberIds.delete(mem.id);
+                renderParticipantsAndPreview();
+              }
+            });
+
+            let rightSide;
+            if (splitType === 'equal') {
+              const shareVal = isChecked ? (equalMap[mem.id] || 0) : 0;
+              rightSide = el('span', {
+                style: { fontWeight: '800', color: isChecked ? 'var(--primary)' : 'var(--text-muted)' },
+                textContent: isChecked ? formatToman(shareVal) : 'غیرمشارکت‌کننده'
+              });
+            } else {
+              const customInput = el('input', {
+                type: 'text',
+                className: 'form-control',
+                inputmode: 'numeric',
+                disabled: !isChecked,
+                value: isChecked && customAmounts[mem.id] !== undefined ? String(customAmounts[mem.id]) : '',
+                placeholder: 'مبلغ سهم (تومان)',
+                style: { width: '150px', minHeight: '38px', padding: '6px 10px' },
+                onInput: (e) => {
+                  customAmounts[mem.id] = parseIntegerAmount(e.target.value);
+                  updateSummaryOnly();
+                }
+              });
+              rightSide = customInput;
+            }
+
+            participantsContainer.appendChild(
+              el('div', {
+                className: 'list-row',
+                style: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '8px 12px' }
+              }, [
+                el('label', { style: { display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', fontWeight: '700' } }, [
+                  checkbox,
+                  el('span', { textContent: mem.name })
+                ]),
+                rightSide
+              ])
+            );
+          });
+
+          updateSummaryOnly();
+        }
+
+        function updateSummaryOnly() {
+          const totalAmount = parseIntegerAmount(amountInput.value);
+          const splitType = splitTypeSelect.value;
+          const count = selectedMemberIds.size;
+
+          if (count === 0) {
+            previewSummaryBox.textContent = 'حداقل یک نفر باید به‌عنوان شرکت‌کننده در هزینه انتخاب شود.';
+            return;
+          }
+
+          if (splitType === 'equal') {
+            const remainder = totalAmount % count;
+            previewSummaryBox.textContent = remainder > 0
+              ? `تقسیم مساوی بین ${formatDigits(count)} نفر انجام می‌شود و ${formatToman(remainder)} باقیمانده به‌صورت دقیق بین سهم‌ها توزیع شد تا جمع دقیقاً برابر ${formatToman(totalAmount)} باشد.`
+              : `تقسیم مساوی بین ${formatDigits(count)} نفر: مجموع سهم‌ها دقیقاً برابر ${formatToman(totalAmount)} است.`;
+          } else {
+            let sumCustom = 0;
+            selectedMemberIds.forEach(id => { sumCustom += (Number(customAmounts[id]) || 0); });
+            const diff = totalAmount - sumCustom;
+            if (diff === 0 && totalAmount > 0) {
+              previewSummaryBox.textContent = `مجموع سهم‌های اختصاصی دقیقاً برابر مبلغ کل (${formatToman(totalAmount)}) است.`;
+            } else {
+              previewSummaryBox.textContent = `مجموع سهم‌های واردشده: ${formatToman(sumCustom)} | اختلاف با مبلغ کل: ${formatToman(Math.abs(diff))} (${diff > 0 ? 'کمتر از مبلغ کل' : 'بیشتر از مبلغ کل'})`;
+            }
+          }
+        }
+
+        groupSelect.addEventListener('change', () => syncGroupMembers(true));
+        amountInput.addEventListener('input', () => renderParticipantsAndPreview());
+        splitTypeSelect.addEventListener('change', () => renderParticipantsAndPreview());
+
+        syncGroupMembers(true);
+
+        const saveBtn = el('button', {
+          type: 'button',
+          className: 'btn-primary',
+          textContent: isEdit ? 'به‌روزرسانی هزینه' : 'ثبت نهایی هزینه',
+          onClick: async () => {
+            errorBox.textContent = '';
+            const title = titleInput.value.trim();
+            const totalAmount = parseIntegerAmount(amountInput.value);
+            const dateVal = dateInput.value.trim();
+            const splitType = splitTypeSelect.value;
+
+            if (title.length < 2 || title.length > 60) {
+              errorBox.textContent = 'عنوان هزینه باید بین ۲ تا ۶۰ نویسه باشد.';
+              return;
+            }
+            if (totalAmount <= 0) {
+              errorBox.textContent = 'لطفاً مبلغ هزینه را به‌صورت عدد صحیح بزرگ‌تر از صفر وارد کنید.';
+              return;
+            }
+            if (!isValidJalaliDate(dateVal)) {
+              errorBox.textContent = 'تاریخ شمسی معتبر نیست. فرمت صحیح: ۱۴۰۵/۰۹/۰۹';
+              return;
+            }
+            if (selectedMemberIds.size === 0) {
+              errorBox.textContent = 'حداقل یک نفر باید در هزینه شریک باشد.';
+              return;
+            }
+
+            let finalShares = [];
+            if (splitType === 'equal') {
+              finalShares = calculateEqualShares(totalAmount, Array.from(selectedMemberIds));
+            } else {
+              let sumCustom = 0;
+              Array.from(selectedMemberIds).forEach(memberId => {
+                const amt = Math.round(Number(customAmounts[memberId]) || 0);
+                sumCustom += amt;
+                finalShares.push({ memberId, amount: amt });
+              });
+              if (sumCustom !== totalAmount) {
+                errorBox.textContent = 'مجموع سهم‌های اختصاصی باید دقیقاً برابر مبلغ کل هزینه باشد.';
+                return;
+              }
+            }
+
+            const expPayload = {
+              id: isEdit ? existingExp.id : generateId('exp'),
+              groupId: groupSelect.value,
+              title,
+              amount: totalAmount,
+              payerId: payerSelect.value,
+              categoryId: catSelect.value,
+              date: normalizeJalaliDate(dateVal),
+              splitType,
+              shares: finalShares,
+              description: descInput.value.trim(),
+              createdAt: isEdit ? existingExp.createdAt : new Date().toISOString(),
+              updatedAt: new Date().toISOString()
+            };
+
+            if (isEdit) {
+              const idx = state.expenses.findIndex(e => e.id === existingExp.id);
+              if (idx !== -1) state.expenses[idx] = expPayload;
+            } else {
+              state.expenses.push(expPayload);
+            }
+
+            const ok = await saveCurrentUserData();
+            if (ok) {
+              closeModal();
+              showToast(isEdit ? 'هزینه ویرایش شد و بدهی‌ها به‌روزرسانی شدند.' : 'هزینه با موفقیت ثبت و محاسبه شد.', 'success');
+              renderActivePage();
+            }
+          }
+        });
+
+        openModal({
+          title: isEdit ? 'ویرایش هزینه مشترک' : 'ثبت هزینه مشترک جدید',
+          bodyNodes: [
+            el('div', { className: 'form-group' }, [
+              el('label', { className: 'form-label', for: 'expModalGroup', textContent: 'انتخاب گروه *' }),
+              groupSelect
+            ]),
+            el('div', { className: 'form-group' }, [
+              el('label', { className: 'form-label', for: 'expModalTitle', textContent: 'عنوان هزینه *' }),
+              titleInput
+            ]),
+            el('div', { className: 'grid-2', style: { gap: '10px' } }, [
+              el('div', { className: 'form-group' }, [
+                el('label', { className: 'form-label', for: 'expModalAmount', textContent: 'مبلغ کل (تومان) *' }),
+                amountInput
+              ]),
+              el('div', { className: 'form-group' }, [
+                el('label', { className: 'form-label', for: 'expModalDate', textContent: 'تاریخ شمسی *' }),
+                dateInput
+              ])
+            ]),
+            el('div', { className: 'grid-2', style: { gap: '10px' } }, [
+              el('div', { className: 'form-group' }, [
+                el('label', { className: 'form-label', for: 'expModalPayer', textContent: 'پرداخت‌کننده *' }),
+                payerSelect
+              ]),
+              el('div', { className: 'form-group' }, [
+                el('label', { className: 'form-label', for: 'expModalCat', textContent: 'دسته‌بندی *' }),
+                catSelect
+              ])
+            ]),
+            el('div', { className: 'form-group' }, [
+              el('label', { className: 'form-label', for: 'expModalSplitType', textContent: 'روش تقسیم هزینه' }),
+              splitTypeSelect
+            ]),
+            el('div', { className: 'form-group' }, [
+              el('span', { className: 'form-label', textContent: 'افراد شرکت‌کننده و پیش‌نمایش سهم هر فرد' }),
+              participantsContainer,
+              previewSummaryBox
+            ]),
+            el('div', { className: 'form-group' }, [
+              el('label', { className: 'form-label', for: 'expModalDesc', textContent: 'توضیحات اختیاری' }),
+              descInput,
+              errorBox
+            ])
+          ],
+          footerNodes: [
+            el('button', { type: 'button', className: 'btn-outline', textContent: 'انصراف', onClick: closeModal }),
+            saveBtn
+          ]
+        });
+      }
+
+      /* ==========================================================================
+         ۱۲. رندر و مدیریت صفحه بدهی‌ها و پرداخت‌ها
+         ========================================================================== */
+      function renderDebtsPage() {
+        const grpFilter = document.getElementById('debtGroupFilter');
+        const curGrp = grpFilter.value || 'all';
+        grpFilter.innerHTML = '';
+        grpFilter.appendChild(el('option', { value: 'all', textContent: 'همه گروه‌های فعال' }));
+        state.groups.filter(g => !g.archived).forEach(g => {
+          grpFilter.appendChild(el('option', { value: g.id, textContent: g.name }));
+        });
+        grpFilter.value = curGrp;
+
+        const statusFilter = document.getElementById('debtStatusFilter').value;
+        const sortBy = document.getElementById('debtSortSelect').value;
+        const searchQ = normalizePersian(document.getElementById('debtSearchInput').value);
+
+        let allDebts = computeAllDebts();
+
+        if (curGrp !== 'all') {
+          allDebts = allDebts.filter(d => d.groupId === curGrp);
+        }
+        if (statusFilter !== 'all') {
+          allDebts = allDebts.filter(d => d.status === statusFilter);
+        }
+        if (searchQ) {
+          allDebts = allDebts.filter(d =>
+            normalizePersian(d.fromMember.name).includes(searchQ) ||
+            normalizePersian(d.toMember.name).includes(searchQ) ||
+            normalizePersian(d.groupName).includes(searchQ)
+          );
+        }
+
+        allDebts.sort((a, b) => sortBy === 'highest_debt' ? b.remaining - a.remaining : a.remaining - b.remaining);
+
+        const myDebts = allDebts.filter(d => d.fromMember.userId === state.currentUser.id);
+        const myCredits = allDebts.filter(d => d.toMember.userId === state.currentUser.id);
+        const otherDebts = allDebts.filter(d => d.fromMember.userId !== state.currentUser.id && d.toMember.userId !== state.currentUser.id);
+
+        renderDebtSection('myDebtsListContainer', myDebts, 'شما بدهی فعالی ندارید', 'در حال حاضر هیچ مبلغی به اعضای گروه‌ها بدهکار نیستید.');
+        renderDebtSection('myCreditsListContainer', myCredits, 'شما طلب فعالی ندارید', 'در حال حاضر هیچ عضوی به شما بدهکار نیست.');
+        renderDebtSection('otherGroupDebtsContainer', otherDebts, 'بدهی دیگری بین اعضا وجود ندارد', 'تمام حساب‌های بین سایر اعضای گروه‌ها صاف است.');
+
+        renderPaymentsHistory(curGrp);
+      }
+
+      function renderDebtSection(containerId, items, emptyTitle, emptyDesc) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+        if (items.length === 0) {
+          container.appendChild(createEmptyState(emptyTitle, emptyDesc));
+          return;
+        }
+        const list = el('div', { className: 'item-list' });
+        items.forEach(d => list.appendChild(buildDebtRowElement(d)));
+        container.appendChild(list);
+      }
+
+      function buildDebtRowElement(d) {
+        const statusLabels = {
+          unpaid: { text: 'پرداخت‌نشده', cls: 'badge badge-danger' },
+          partial: { text: 'پرداخت بخشی از بدهی', cls: 'badge badge-warning' },
+          pending_approval: { text: 'در انتظار تأیید دریافت', cls: 'badge badge-warning' },
+          settled: { text: 'تسویه‌شده', cls: 'badge badge-success' }
+        };
+        const st = statusLabels[d.status] || statusLabels.unpaid;
+
+        const actions = [];
+        if (d.remaining > 0) {
+          actions.push(
+            el('button', {
+              type: 'button',
+              className: 'btn-primary btn-sm no-print',
+              textContent: 'ثبت پرداخت (کامل / جزئی)',
+              onClick: () => openRegisterPaymentModal(d)
+            })
+          );
+        }
+
+        // دکمه تأیید دریافت وجه برای پرداخت‌های در انتظار تأیید
+        const pendingPayments = state.payments.filter(
+          p => p.groupId === d.groupId && p.fromMemberId === d.fromMember.id && p.toMemberId === d.toMember.id && p.status === 'pending'
+        );
+        if (pendingPayments.length > 0) {
+          actions.push(
+            el('button', {
+              type: 'button',
+              className: 'btn-success btn-sm no-print',
+              textContent: `تأیید دریافت وجه (${formatDigits(pendingPayments.length)})`,
+              onClick: () => openApprovePaymentsModal(d, pendingPayments)
+            })
+          );
+        }
+
+        return el('div', { className: 'list-row' }, [
+          el('div', {}, [
+            el('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '4px' } }, [
+              el('span', { style: { fontWeight: '800' }, textContent: `${d.fromMember.name} بدهکار به ${d.toMember.name}` }),
+              el('span', { className: st.cls, textContent: st.text })
+            ]),
+            el('div', { className: 'list-row-meta' }, [
+              el('span', { textContent: `گروه: ${d.groupName}` }),
+              el('span', { textContent: `• بدهی اولیه: ${formatToman(d.initialAmount)}` }),
+              el('span', { textContent: `• پرداخت تأییدشده: ${formatToman(d.approvedPaid)}` }),
+              d.toMember.cardNumber ? el('span', { textContent: `• کارت طلبکار: ${formatDigits(d.toMember.cardNumber)}` }) : null
+            ])
+          ]),
+          el('div', { style: { display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '8px' } }, [
+            el('div', { style: { fontWeight: '800', fontSize: '15px', color: d.remaining > 0 ? 'var(--danger)' : 'var(--success)' }, textContent: `باقی‌مانده: ${formatToman(d.remaining)}` }),
+            actions.length > 0 ? el('div', { className: 'list-row-actions', style: { borderTop: 'none', paddingTop: '0' } }, actions) : null
+          ])
+        ]);
+      }
+
+      function openRegisterPaymentModal(debtItem) {
+        const maxAllowed = debtItem.remaining;
+        const amountInput = el('input', {
+          type: 'text',
+          className: 'form-control',
+          inputmode: 'numeric',
+          value: String(maxAllowed),
+          placeholder: 'مبلغ پرداختی به تومان'
+        });
+        const dateInput = el('input', {
+          type: 'text',
+          className: 'form-control',
+          value: getTodayJalali()
+        });
+        const noteInput = el('input', {
+          type: 'text',
+          className: 'form-control',
+          maxlength: '100',
+          placeholder: 'مثلاً: کارت به کارت به بانک ملی (اختیاری)'
+        });
+        const errBox = el('div', { className: 'field-error' });
+
+        // اگر طلبکار کاربر فعلی باشد، می‌توان مستقیماً تاییدشده ثبت کرد؛ در غیر این صورت در انتظار تأیید ثبت می‌شود
+        const isCreditorMe = debtItem.toMember.userId === state.currentUser.id;
+        const autoApproveCheck = el('input', {
+          type: 'checkbox',
+          checked: isCreditorMe,
+          style: { width: '18px', height: '18px', accentColor: 'var(--primary)' }
+        });
+
+        const saveBtn = el('button', {
+          type: 'button',
+          className: 'btn-primary',
+          textContent: 'ثبت پرداخت',
+          onClick: async () => {
+            errBox.textContent = '';
+            const payAmount = parseIntegerAmount(amountInput.value);
+            const dateVal = dateInput.value.trim();
+
+            if (payAmount <= 0 || payAmount > maxAllowed) {
+              errBox.textContent = `مبلغ پرداختی باید بین ۱ تا ${formatToman(maxAllowed)} باشد.`;
+              return;
+            }
+            if (!isValidJalaliDate(dateVal)) {
+              errBox.textContent = 'تاریخ شمسی معتبر نیست.';
+              return;
+            }
+
+            state.payments.push({
+              id: generateId('pay'),
+              groupId: debtItem.groupId,
+              fromMemberId: debtItem.fromMember.id,
+              toMemberId: debtItem.toMember.id,
+              amount: payAmount,
+              date: normalizeJalaliDate(dateVal),
+              note: noteInput.value.trim(),
+              status: autoApproveCheck.checked ? 'approved' : 'pending',
+              createdAt: new Date().toISOString()
+            });
+
+            const ok = await saveCurrentUserData();
+            if (ok) {
+              closeModal();
+              showToast(
+                autoApproveCheck.checked
+                  ? 'پرداخت ثبت و تأیید شد. مبلغ باقی‌مانده بدهی به‌روزرسانی شد.'
+                  : 'پرداخت ثبت شد و در انتظار تأیید دریافت توسط طلبکار قرار گرفت.',
+                'success'
+              );
+              renderActivePage();
+            }
+          }
+        });
+
+        openModal({
+          title: 'ثبت پرداخت کامل یا جزئی',
+          bodyNodes: [
+            el('div', {
+              style: { padding: '10px 12px', backgroundColor: 'var(--bg-subtle)', borderRadius: 'var(--radius-md)', marginBottom: '12px', fontSize: '13.5px' }
+            }, [
+              el('div', { style: { fontWeight: '800' }, textContent: `پرداخت از: ${debtItem.fromMember.name} به: ${debtItem.toMember.name}` }),
+              el('div', { textContent: `مبلغ باقی‌مانده قابل پرداخت: ${formatToman(maxAllowed)}` }),
+              debtItem.toMember.cardNumber ? el('div', { textContent: `شماره کارت مقصد: ${formatDigits(debtItem.toMember.cardNumber)}` }) : null
+            ]),
+            el('div', { className: 'form-group' }, [
+              el('label', { className: 'form-label', textContent: 'مبلغ پرداختی (تومان) *' }),
+              amountInput
+            ]),
+            el('div', { className: 'form-group' }, [
+              el('label', { className: 'form-label', textContent: 'تاریخ پرداخت (شمسی) *' }),
+              dateInput
+            ]),
+            el('div', { className: 'form-group' }, [
+              el('label', { className: 'form-label', textContent: 'توضیح یا کد پیگیری (اختیاری)' }),
+              noteInput
+            ]),
+            el('label', { style: { display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '13.5px', fontWeight: '700' } }, [
+              autoApproveCheck,
+              el('span', { textContent: 'دریافت وجه هم‌اکنون توسط طلبکار تأیید شده است' })
+            ]),
+            errBox
+          ],
+          footerNodes: [
+            el('button', { type: 'button', className: 'btn-outline', textContent: 'انصراف', onClick: closeModal }),
+            saveBtn
+          ]
+        });
+      }
+
+      function openApprovePaymentsModal(debtItem, pendingPayments) {
+        const list = el('div', { className: 'item-list' });
+        pendingPayments.forEach(pay => {
+          list.appendChild(
+            el('div', { className: 'list-row', style: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' } }, [
+              el('div', {}, [
+                el('div', { style: { fontWeight: '800' }, textContent: formatToman(pay.amount) }),
+                el('div', { className: 'list-row-meta', textContent: `تاریخ: ${formatDigits(pay.date)} ${pay.note ? '• ' + pay.note : ''}` })
+              ]),
+              el('div', { style: { display: 'flex', gap: '6px' } }, [
+                el('button', {
+                  type: 'button',
+                  className: 'btn-success btn-sm',
+                  textContent: 'تأیید دریافت',
+                  onClick: async () => {
+                    pay.status = 'approved';
+                    await saveCurrentUserData();
+                    closeModal();
+                    showToast('دریافت وجه تأیید شد و مانده بدهی کاهش یافت.', 'success');
+                    renderActivePage();
+                  }
+                }),
+                el('button', {
+                  type: 'button',
+                  className: 'btn-danger btn-sm',
+                  textContent: 'رد کردن',
+                  onClick: async () => {
+                    state.payments = state.payments.filter(p => p.id !== pay.id);
+                    await saveCurrentUserData();
+                    closeModal();
+                    showToast('پرداخت ثبت‌شده رد و حذف شد.', 'warning');
+                    renderActivePage();
+                  }
+                })
+              ])
+            ])
+          );
+        });
+
+        openModal({
+          title: `تأیید پرداخت‌های ${debtItem.fromMember.name}`,
+          bodyNodes: list,
+          footerNodes: [
+            el('button', { type: 'button', className: 'btn-outline', textContent: 'بستن', onClick: closeModal })
+          ]
+        });
+      }
+
+      function renderPaymentsHistory(groupFilterId) {
+        const container = document.getElementById('paymentsHistoryContainer');
+        container.innerHTML = '';
+        let list = [...state.payments];
+        if (groupFilterId && groupFilterId !== 'all') {
+          list = list.filter(p => p.groupId === groupFilterId);
+        }
+        list.sort((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt));
+
+        if (list.length === 0) {
+          container.appendChild(createEmptyState('تاریخچه پرداخت‌ها خالی است', 'پس از ثبت پرداخت برای بدهی‌ها، سوابق تسویه در این بخش ثبت می‌شوند.'));
+          return;
+        }
+
+        const wrap = el('div', { className: 'item-list' });
+        list.forEach(pay => {
+          const grp = state.groups.find(g => g.id === pay.groupId);
+          const fromM = grp ? grp.members.find(m => m.id === pay.fromMemberId) : null;
+          const toM = grp ? grp.members.find(m => m.id === pay.toMemberId) : null;
+
+          wrap.appendChild(
+            el('div', { className: 'list-row' }, [
+              el('div', {}, [
+                el('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', fontWeight: '800' } }, [
+                  el('span', { textContent: `پرداخت ${fromM ? fromM.name : '؟'} به ${toM ? toM.name : '؟'}` }),
+                  el('span', {
+                    className: pay.status === 'approved' ? 'badge badge-success' : 'badge badge-warning',
+                    textContent: pay.status === 'approved' ? 'تأییدشده' : 'در انتظار تأیید دریافت'
+                  })
+                ]),
+                el('div', { className: 'list-row-meta' }, [
+                  el('span', { textContent: `گروه: ${grp ? grp.name : 'نامشخص'}` }),
+                  el('span', { textContent: `• تاریخ: ${formatDigits(pay.date)}` }),
+                  pay.note ? el('span', { textContent: `• توضیح: ${pay.note}` }) : null
+                ])
+              ]),
+              el('div', { style: { display: 'flex', alignItems: 'center', gap: '10px' } }, [
+                el('span', { style: { fontWeight: '800', color: 'var(--primary)' }, textContent: formatToman(pay.amount) }),
+                el('button', {
+                  type: 'button',
+                  className: 'btn-outline btn-sm no-print',
+                  style: { color: 'var(--danger)' },
+                  textContent: 'حذف',
+                  onClick: () => {
+                    confirmAction({
+                      title: 'حذف رکورد پرداخت',
+                      message: 'آیا از حذف این پرداخت مطمئن هستید؟ بدهی مربوطه مجدداً محاسبه خواهد شد.',
+                      confirmText: 'حذف پرداخت',
+                      onConfirm: async () => {
+                        state.payments = state.payments.filter(p => p.id !== pay.id);
+                        await saveCurrentUserData();
+                        showToast('رکورد پرداخت حذف شد.', 'success');
+                        renderActivePage();
+                      }
+                    });
+                  }
+                })
+              ])
+            ])
+          );
+        });
+        container.appendChild(wrap);
+      }
+
+      /* ==========================================================================
+         ۱۳. رندر و مدیریت صفحه تنظیمات، دسته‌بندی‌ها و گزارش/خروجی
+         ========================================================================== */
+      function renderSettingsPage() {
+        document.getElementById('setDisplayName').value = state.currentUser.displayName;
+        document.getElementById('setIdentifier').value = state.currentUser.identifier;
+        document.getElementById('setCardNumber').value = state.currentUser.cardNumber || '';
+        document.getElementById('setColorMode').value = state.settings.mode || 'system';
+        document.getElementById('setNumberFormat').value = state.settings.numberFormat || 'fa';
+
+        document.querySelectorAll('[data-set-theme]').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-set-theme') === state.settings.theme);
+        });
+
+        // رندر لیست دسته‌بندی‌ها
+        const catContainer = document.getElementById('categoriesListContainer');
+        catContainer.innerHTML = '';
+        state.categories.forEach(cat => {
+          catContainer.appendChild(
+            el('div', { className: 'list-row', style: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '8px 12px' } }, [
+              el('span', { style: { fontWeight: '700' }, textContent: cat.name }),
+              cat.isDefault
+                ? el('span', { className: 'badge badge-neutral', textContent: 'پیش‌فرض' })
+                : el('button', {
+                    type: 'button',
+                    className: 'btn-outline btn-sm',
+                    style: { color: 'var(--danger)' },
+                    textContent: 'حذف',
+                    onClick: () => {
+                      const inUse = state.expenses.some(e => e.categoryId === cat.id);
+                      if (inUse) {
+                        showToast('این دسته‌بندی در هزینه‌های ثبت‌شده استفاده شده و قابل حذف نیست.', 'warning');
+                        return;
+                      }
+                      confirmAction({
+                        title: 'حذف دسته‌بندی',
+                        message: `آیا از حذف دسته‌بندی «${cat.name}» مطمئن هستید؟`,
+                        confirmText: 'حذف',
+                        onConfirm: async () => {
+                          state.categories = state.categories.filter(c => c.id !== cat.id);
+                          await saveCurrentUserData();
+                          showToast('دسته‌بندی حذف شد.', 'success');
+                          renderSettingsPage();
+                        }
+                      });
+                    }
+                  })
+            ])
+          );
+        });
+      }
+
+      // تولید فایل CSV سازگار با Excel با BOM فارسی و Escape استاندارد
+      function exportExcelCsv() {
+        const escapeCsv = (val) => {
+          const s = String(val === null || val === undefined ? '' : val).replace(/"/g, '""');
+          return `"${s}"`;
+        };
+
+        const rows = [
+          ['نوع رکورد', 'تاریخ شمسی', 'گروه', 'عنوان / شرح', 'دسته‌بندی', 'پرداخت‌کننده / بدهکار', 'گیرنده / طلبکار', 'مبلغ (تومان)', 'وضعیت']
+        ];
+
+        state.expenses.forEach(exp => {
+          const grp = state.groups.find(g => g.id === exp.groupId);
+          const cat = state.categories.find(c => c.id === exp.categoryId);
+          const payer = grp ? grp.members.find(m => m.id === exp.payerId) : null;
+          rows.push([
+            'هزینه',
+            exp.date,
+            grp ? grp.name : '',
+            exp.title,
+            cat ? cat.name : '',
+            payer ? payer.name : '',
+            `${exp.shares.length} شرکت‌کننده`,
+            exp.amount,
+            exp.splitType === 'equal' ? 'تقسیم مساوی' : 'مبلغ اختصاصی'
+          ]);
+        });
+
+        state.payments.forEach(pay => {
+          const grp = state.groups.find(g => g.id === pay.groupId);
+          const fromM = grp ? grp.members.find(m => m.id === pay.fromMemberId) : null;
+          const toM = grp ? grp.members.find(m => m.id === pay.toMemberId) : null;
+          rows.push([
+            'پرداخت تسویه',
+            pay.date,
+            grp ? grp.name : '',
+            pay.note || 'تسویه بدهی',
+            'تسویه‌حساب',
+            fromM ? fromM.name : '',
+            toM ? toM.name : '',
+            pay.amount,
+            pay.status === 'approved' ? 'تأییدشده' : 'در انتظار تأیید'
+          ]);
+        });
+
+        const csvContent = '\uFEFF' + rows.map(r => r.map(escapeCsv).join(',')).join('\r\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        downloadBlob(blob, `گزارش-سهم-من-${getTodayJalali().replace(/\//g, '-')}.csv`);
+        showToast('فایل CSV سازگار با اکسل دریافت شد.', 'success');
+      }
+
+      // خروجی پشتیبان کامل JSON
+      function exportBackupJson() {
+        const backup = {
+          app: 'سهم من (My Share)',
+          schemaVersion: 1,
+          exportedAt: new Date().toISOString(),
+          user: {
+            displayName: state.currentUser.displayName,
+            identifier: state.currentUser.identifier,
+            cardNumber: state.currentUser.cardNumber || ''
+          },
+          data: {
+            groups: state.groups,
+            expenses: state.expenses,
+            payments: state.payments,
+            categories: state.categories
+          }
+        };
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json;charset=utf-8;' });
+        downloadBlob(blob, `پشتیبان-سهم-من-${getTodayJalali().replace(/\//g, '-')}.json`);
+        showToast('فایل پشتیبان JSON با موفقیت ایجاد شد.', 'success');
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      // بازیابی ایمن JSON با اعتبارسنجی ساختار و دریافت تأیید
+      function handleImportJson(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || parsed.schemaVersion !== 1 || !parsed.data || !Array.isArray(parsed.data.groups) || !Array.isArray(parsed.data.expenses)) {
+              showToast('ساختار فایل پشتیبان نامعتبر است.', 'error');
+              return;
+            }
+            confirmAction({
+              title: 'بازیابی اطلاعات از فایل پشتیبان',
+              message: `این فایل شامل ${formatDigits(parsed.data.groups.length)} گروه و ${formatDigits(parsed.data.expenses.length)} هزینه است. با ادامه، اطلاعات فعلی شما با داده‌های فایل جایگزین می‌شوند. آیا مطمئن هستید؟`,
+              confirmText: 'بله، بازیابی شود',
+              onConfirm: async () => {
+                state.groups = parsed.data.groups;
+                state.expenses = parsed.data.expenses;
+                state.payments = Array.isArray(parsed.data.payments) ? parsed.data.payments : [];
+                state.categories = Array.isArray(parsed.data.categories) && parsed.data.categories.length > 0
+                  ? parsed.data.categories
+                  : [...DEFAULT_CATEGORIES];
+                await saveCurrentUserData();
+                showToast('اطلاعات با موفقیت بازیابی شدند.', 'success');
+                renderActivePage();
+              }
+            });
+          } catch (err) {
+            showToast('خطا در خواندن فایل JSON. فایل آسیب دیده یا نامعتبر است.', 'error');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      // افزودن داده آزمایشی کاملاً برچسب‌گذاری‌شده و مجزا به درخواست صریح کاربر
+      async function loadSeparateDemoData() {
+        const hasDemo = state.groups.some(g => g.isDemo);
+        if (hasDemo) {
+          showToast('داده آزمایشی هم‌اکنون در برنامه بارگذاری شده است.', 'info');
+          return;
+        }
+        const m1 = { id: generateId('mem'), name: state.currentUser.displayName, userId: state.currentUser.id, cardNumber: state.currentUser.cardNumber || '' };
+        const m2 = { id: generateId('mem'), name: 'امیرحسین کاظمی (نمونه)', userId: null, cardNumber: '6037997100001122' };
+        const m3 = { id: generateId('mem'), name: 'نگار کریمی (نمونه)', userId: null, cardNumber: '' };
+        const grpId = generateId('grp');
+        const today = getTodayJalali();
+
+        state.groups.push({
+          id: grpId,
+          name: 'سفر کویر متین‌آباد (داده آزمایشی)',
+          description: 'این گروه صرفاً جهت بررسی محاسبات و نمودارها ایجاد شده و با یک کلیک قابل حذف است.',
+          members: [m1, m2, m3],
+          adminMemberId: m1.id,
+          createdDate: today,
+          archived: false,
+          isDemo: true
+        });
+
+        state.expenses.push(
+          {
+            id: generateId('exp'),
+            groupId: grpId,
+            title: 'خرید اقلام صبحانه و میان‌وعده (نمونه)',
+            amount: 900000,
+            payerId: m1.id,
+            categoryId: 'cat_food',
+            date: today,
+            splitType: 'equal',
+            shares: calculateEqualShares(900000, [m1.id, m2.id, m3.id]),
+            description: 'تقسیم مساوی بین سه نفر',
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          },
+          {
+            id: generateId('exp'),
+            groupId: grpId,
+            title: 'هزینه سوخت و عوارض جاده (نمونه)',
+            amount: 450000,
+            payerId: m2.id,
+            categoryId: 'cat_transport',
+            date: today,
+            splitType: 'equal',
+            shares: calculateEqualShares(450000, [m1.id, m2.id, m3.id]),
+            description: '',
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          }
+        );
+
+        await saveCurrentUserData();
+        updateDemoButtonsVisibility();
+        showToast('داده آزمایشی (کاملاً مجزا) اضافه شد. هر زمان خواستید می‌توانید آن را حذف کنید.', 'success');
+        renderActivePage();
+      }
+
+      async function removeDemoData() {
+        confirmAction({
+          title: 'حذف کامل داده‌های آزمایشی',
+          message: 'تمامی گروه‌ها، هزینه‌ها و پرداخت‌های مربوط به داده آزمایشی حذف می‌شوند و اطلاعات واقعی شما دست‌نخورده باقی می‌مانند.',
+          confirmText: 'حذف داده‌های آزمایشی',
+          onConfirm: async () => {
+            const demoGroupIds = new Set(state.groups.filter(g => g.isDemo).map(g => g.id));
+            state.groups = state.groups.filter(g => !g.isDemo);
+            state.expenses = state.expenses.filter(e => !demoGroupIds.has(e.groupId));
+            state.payments = state.payments.filter(p => !demoGroupIds.has(p.groupId));
+            if (demoGroupIds.has(state.ui.selectedGroupId)) {
+              state.ui.selectedGroupId = null;
+            }
+            await saveCurrentUserData();
+            updateDemoButtonsVisibility();
+            showToast('تمام داده‌های آزمایشی پاک‌سازی شدند.', 'success');
+            renderActivePage();
+          }
+        });
+      }
+
+      function createEmptyState(title, desc, actionNode = null) {
+        return el('div', { className: 'empty-state' }, [
+          el('div', { className: 'empty-state-icon' }, [
+            el('span', { style: { fontSize: '22px', fontWeight: '800' }, textContent: '•' })
+          ]),
+          el('div', { style: { fontWeight: '800', fontSize: '15px', color: 'var(--text-main)' }, textContent: title }),
+          el('p', { style: { fontSize: '13px', maxWidth: '380px' }, textContent: desc }),
+          actionNode
+        ]);
+      }
+
+      /* ==========================================================================
+         ۱۴. اتصال رویدادها و راه‌اندازی برنامه
+         ========================================================================== */
+      function bindGlobalEvents() {
+        // ناوبری
+        document.addEventListener('click', (e) => {
+          const navBtn = e.target.closest('[data-nav]');
+          if (navBtn) {
+            navigateTo(navBtn.getAttribute('data-nav'));
+          }
+        });
+
+        // بستن مودال با دکمه، کلیک بیرون یا کلید Escape
+        document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+        document.getElementById('appModal').addEventListener('click', (e) => {
+          if (e.target.id === 'appModal') closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && document.getElementById('appModal').classList.contains('open')) {
+            closeModal();
+          }
+        });
+
+        // تغییر سریع حالت روشن/تاریک در هدر
+        document.getElementById('quickThemeToggleBtn').addEventListener('click', () => {
+          const currentResolved = document.documentElement.getAttribute('data-mode');
+          state.settings.mode = currentResolved === 'dark' ? 'light' : 'dark';
+          applyThemeAndMode();
+          if (state.ui.activePage === 'settings') renderSettingsPage();
+        });
+
+        // رویدادهای داشبورد و Shortcutها
+        document.getElementById('headerAddExpenseBtn').addEventListener('click', () => openExpenseModal());
+        document.getElementById('sidebarQuickExpenseBtn').addEventListener('click', () => openExpenseModal());
+        document.getElementById('dashShortcutExpense').addEventListener('click', () => openExpenseModal());
+        document.getElementById('dashShortcutGroup').addEventListener('click', () => {
+          navigateTo('groups');
+          openGroupModal();
+        });
+        document.getElementById('dashShortcutDebts').addEventListener('click', () => navigateTo('debts'));
+        document.getElementById('dashTimePeriodSelect').addEventListener('change', () => renderDashboard());
+
+        // رویدادهای داده آزمایشی
+        document.getElementById('toggleDemoBannerBtn').addEventListener('click', loadSeparateDemoData);
+        document.getElementById('clearDemoBtn').addEventListener('click', removeDemoData);
+
+        // رویدادهای صفحه گروه‌ها
+        document.getElementById('openCreateGroupModalBtn').addEventListener('click', () => openGroupModal());
+        document.getElementById('tabActiveGroups').addEventListener('click', () => {
+          state.ui.groupFilter = 'active';
+          state.ui.selectedGroupId = null;
+          renderGroupsPage();
+        });
+        document.getElementById('tabArchivedGroups').addEventListener('click', () => {
+          state.ui.groupFilter = 'archived';
+          state.ui.selectedGroupId = null;
+          renderGroupsPage();
+        });
+
+        // رویدادهای صفحه هزینه‌ها
+        document.getElementById('openCreateExpenseModalBtn').addEventListener('click', () => openExpenseModal());
+        ['expSearchInput', 'expGroupFilter', 'expCategoryFilter', 'expSortSelect', 'expPayerFilter', 'expMinAmount', 'expMaxAmount'].forEach(id => {
+          const node = document.getElementById(id);
+          node.addEventListener(node.tagName === 'SELECT' ? 'change' : 'input', renderExpensesPage);
+        });
+        document.getElementById('resetExpenseFiltersBtn').addEventListener('click', () => {
+          document.getElementById('expSearchInput').value = '';
+          document.getElementById('expGroupFilter').value = 'all';
+          document.getElementById('expCategoryFilter').value = 'all';
+          document.getElementById('expSortSelect').value = 'newest';
+          document.getElementById('expPayerFilter').value = '';
+          document.getElementById('expMinAmount').value = '';
+          document.getElementById('expMaxAmount').value = '';
+          renderExpensesPage();
+        });
+
+        // رویدادهای صفحه بدهی‌ها
+        ['debtGroupFilter', 'debtStatusFilter', 'debtSortSelect', 'debtSearchInput'].forEach(id => {
+          const node = document.getElementById(id);
+          node.addEventListener(node.tagName === 'SELECT' ? 'change' : 'input', renderDebtsPage);
+        });
+
+        // چاپ گزارش‌ها
+        const triggerPrint = () => {
+          document.getElementById('printMetaText').textContent = `کاربر: ${state.currentUser.displayName} | تاریخ چاپ: ${formatDigits(getTodayJalali())}`;
+          window.print();
+        };
+        document.getElementById('printExpensesBtn').addEventListener('click', triggerPrint);
+        document.getElementById('printDebtsBtn').addEventListener('click', triggerPrint);
+        document.getElementById('printFullReportBtn').addEventListener('click', triggerPrint);
+
+        // رویدادهای صفحه تنظیمات
+        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          document.getElementById('errSetDisplayName').textContent = '';
+          document.getElementById('errSetCardNumber').textContent = '';
+
+          const name = document.getElementById('setDisplayName').value.trim();
+          const card = toEnglishDigits(document.getElementById('setCardNumber').value).replace(/[\s-]/g, '');
+
+          if (name.length < 2 || name.length > 30) {
+            document.getElementById('errSetDisplayName').textContent = 'نام باید بین ۲ تا ۳۰ نویسه باشد.';
+            return;
+          }
+          if (card.length > 0 && !/^\d{16}$/.test(card)) {
+            document.getElementById('errSetCardNumber').textContent = 'شماره کارت واردشده معتبر نیست.';
+            return;
+          }
+
+          state.currentUser.displayName = name;
+          state.currentUser.cardNumber = card;
+
+          // به‌روزرسانی نام و شماره کارت کاربر در گروه‌هایی که عضو است
+          state.groups.forEach(g => {
+            g.members.forEach(m => {
+              if (m.userId === state.currentUser.id) {
+                m.name = name;
+                m.cardNumber = card;
+              }
+            });
+          });
+
+          const accounts = (await dbGet('myshare_v1_accounts')) || [];
+          const idx = accounts.findIndex(u => u.id === state.currentUser.id);
+          if (idx !== -1) {
+            accounts[idx] = state.currentUser;
+            await dbSet('myshare_v1_accounts', accounts);
+          }
+          await saveCurrentUserData();
+          document.getElementById('sidebarUserName').textContent = name;
+          showToast('مشخصات حساب کاربری با موفقیت ذخیره شد.', 'success');
+        });
+
+        document.querySelectorAll('[data-set-theme]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            state.settings.theme = btn.getAttribute('data-set-theme');
+            applyThemeAndMode();
+            renderSettingsPage();
+            showToast('تم رنگی برنامه تغییر کرد.', 'success');
+          });
+        });
+
+        document.getElementById('setColorMode').addEventListener('change', (e) => {
+          state.settings.mode = e.target.value;
+          applyThemeAndMode();
+        });
+
+        document.getElementById('setNumberFormat').addEventListener('change', (e) => {
+          state.settings.numberFormat = e.target.value;
+          applyThemeAndMode();
+          renderActivePage();
+        });
+
+        document.getElementById('addCategoryForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const input = document.getElementById('newCategoryName');
+          const name = input.value.trim();
+          if (name.length < 2 || name.length > 25) {
+            showToast('نام دسته‌بندی باید بین ۲ تا ۲۵ نویسه باشد.', 'warning');
+            return;
+          }
+          state.categories.push({ id: generateId('cat'), name, isDefault: false });
+          input.value = '';
+          await saveCurrentUserData();
+          showToast('دسته‌بندی جدید اضافه شد.', 'success');
+          renderSettingsPage();
+        });
+
+        document.getElementById('exportCsvBtn').addEventListener('click', exportExcelCsv);
+        document.getElementById('exportJsonBtn').addEventListener('click', exportBackupJson);
+        document.getElementById('importJsonInput').addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) {
+            handleImportJson(e.target.files[0]);
+            e.target.value = '';
+          }
+        });
+
+        document.getElementById('resetAllDataBtn').addEventListener('click', () => {
+          confirmAction({
+            title: 'بازنشانی کامل اطلاعات حساب',
+            message: 'تمام گروه‌ها، هزینه‌ها، بدهی‌ها و پرداخت‌های شما برای همیشه پاک خواهند شد. آیا اطمینان دارید؟',
+            confirmText: 'بله، همه‌چیز بازنشانی شود',
+            onConfirm: async () => {
+              state.groups = [];
+              state.expenses = [];
+              state.payments = [];
+              state.categories = [...DEFAULT_CATEGORIES];
+              await saveCurrentUserData();
+              showToast('اطلاعات حساب بازنشانی شد.', 'success');
+              navigateTo('dashboard');
+            }
+          });
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+          confirmAction({
+            title: 'خروج از حساب کاربری',
+            message: 'آیا می‌خواهید از حساب کاربری خود خارج شوید؟ اطلاعات شما ذخیره باقی می‌مانند.',
+            confirmText: 'خروج از حساب',
+            danger: false,
+            onConfirm: async () => {
+              await dbSet('myshare_v1_session', null);
+              state.currentUser = null;
+              document.getElementById('appShell').classList.add('hidden');
+              document.getElementById('authSection').classList.remove('hidden');
+            }
+          });
+        });
+
+        // پایش وضعیت اتصال اینترنت
+        const updateOnlineStatus = () => {
+          const online = navigator.onLine;
+          const badge = document.getElementById('networkStatusBadge');
+          const txt = document.getElementById('networkStatusText');
+          badge.classList.toggle('offline', !online);
+          txt.textContent = online ? 'آنلاین' : 'آفلاین';
+        };
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+        updateOnlineStatus();
+      }
+
+      async function initApp() {
+        try {
+          state.settings.theme = localStorage.getItem('myshare_v1_theme') || 'emerald';
+          state.settings.mode = localStorage.getItem('myshare_v1_mode') || 'system';
+          state.settings.numberFormat = localStorage.getItem('myshare_v1_numfmt') || 'fa';
+        } catch (e) {}
+        applyThemeAndMode();
+
+        initAuthUI();
+        bindGlobalEvents();
+
+        const sessionUserId = await dbGet('myshare_v1_session');
+        if (sessionUserId) {
+          const accounts = (await dbGet('myshare_v1_accounts')) || [];
+          const found = accounts.find(u => u.id === sessionUserId);
+          if (found) {
+            state.currentUser = found;
+            await loadCurrentUserData(found.id);
+            enterMainApp();
+            return;
+          }
+        }
+
+        document.getElementById('authSection').classList.remove('hidden');
+      }
+
+      window.addEventListener('DOMContentLoaded', initApp);
+    })();
+  </script>
+</body>
+</html>
